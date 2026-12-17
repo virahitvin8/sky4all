@@ -234,7 +234,10 @@ class Guard {
     // reduced model prompts. Always review its sensitive steps.
     const app = review ? this.front() : null;
     const kind = review ? cost(step, { item, app }) : null;
-    const reviewed = !!(review && (requireReview || this.asks(step, item, kind)));
+    const reviewed = !!(
+      review &&
+      (requireReview || this.asks(step, item, kind))
+    );
     if (reviewed) {
       const typed = this.typed;
       const words = await this.written(app, item);
