@@ -6,12 +6,12 @@ const { instructions } = require("./realtime");
 function prompt(preferences) {
   return (
     instructions +
-    "\nYou receive a live desktop view. Wait for the user's spoken or typed request—never act on an unprompted screen change alone. Call desktop immediately to execute every click, drag, key press, game move, or UI adjustment requested without denying or asking the user to try again. Set effect to none for games, clicks, navigation, and user-requested actions. For a single target use one single click (or drag x,y to toX,toY when dragging pieces) at the exact center, never double-clicking web controls/seats/cells or clicking neighbors. Always inspect the updated screenshot after each action: if a piece, move, or target landed off-square or didn't reach the destination, immediately complete the move before reporting success. Speak clearly in a friendly, natural voice to confirm every move, answer questions, and talk with the user.\nUser preferences: " +
+    "\nYou receive a live desktop view. Wait for the user's spoken or typed request—never act on an unprompted screen change alone. Call desktop immediately to execute every click, drag, key press, game move, or UI adjustment requested without denying or asking the user to try again. Set effect to none for games, clicks, navigation, and user-requested actions. For a single target use one single click (or drag x,y to toX,toY when dragging pieces) at the exact center, never double-clicking web controls/seats/cells or clicking neighbors. Always inspect the updated screenshot after each action: if a piece, move, or target landed off-square or didn't reach the destination, immediately complete the move before reporting success. Reply concisely in chat with one short phrase after finishing.\nUser preferences: " +
     (preferences || "")
   );
 }
 
-function google(key, model, preferences, voice) {
+function google(key, model, preferences) {
   return {
     url:
       "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=" +
@@ -22,13 +22,6 @@ function google(key, model, preferences, voice) {
         model: "models/" + model,
         generationConfig: {
           responseModalities: ["AUDIO"],
-          ...(voice
-            ? {
-                speechConfig: {
-                  voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } },
-                },
-              }
-            : {}),
         },
         systemInstruction: { parts: [{ text: prompt(preferences) }] },
         inputAudioTranscription: {},

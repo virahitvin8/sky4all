@@ -41,10 +41,11 @@ function openingFailure(code) {
 // One capture at a time. Skip unchanged background frames.
 // A tool result must never be paired with a frame taken before the action.
 class ScreenStream {
-  constructor(frame, send, error) {
+  constructor(frame, send, error, canSend) {
     this.frame = frame;
     this.send = send;
     this.error = error;
+    this.canSend = canSend;
     this.lastSent = -Infinity;
     this.controller = new AbortController();
   }
@@ -127,6 +128,7 @@ class ScreenStream {
     if (signal.aborted || !frame || this.previous === frame) return;
     if (!frame.startsWith(jpeg))
       throw Error("Gemini Live needs a JPEG screen frame.");
+    if (this.canSend && !this.canSend()) return;
     this.send(frame.slice(jpeg.length));
     this.lastSent = performance.now();
     this.previous = frame;
@@ -280,6 +282,7 @@ class Gemini {
             this.frame,
             (data) => this.send(this.wire.image(data)),
             (e) => fail(e.message),
+            () => (this.ws?.bufferedAmount ?? 0) <= 512 * 1024,
           );
           if (this.streaming) this.startVideo();
           resolve();
@@ -307,9 +310,23 @@ class Gemini {
       this.streaming = true;
       this.startVideo();
     }
-    // Bound the backlog on a slow uplink. Acting on seconds-old input is unsafe.
-    if (this.ws.bufferedAmount > 1024 * 1024)
+    // Bound the backlog on a genuinely stalled uplink without failing on
+    // transient frame bursts during TLS slow start.
+    const buffered = this.ws?.bufferedAmount ?? 0;
+    if (buffered > 8 * 1024 * 1024)
       return this.fail("Gemini Live upload stalled. Check your connection.");
+    if (buffered > 1024 * 1024) {
+      const now = performance.now();
+      if (!this.stalledSince || buffered <= this.stalledFloor - 128 * 1024) {
+        this.stalledSince = now;
+        this.stalledFloor = buffered;
+      } else if (now - this.stalledSince >= 8000) {
+        return this.fail("Gemini Live upload stalled. Check your connection.");
+      }
+    } else {
+      this.stalledSince = 0;
+      this.stalledFloor = 0;
+    }
     this.send(this.wire.audio(data.toString("base64")));
     // OpenRouter can deliver speech_stopped without a speech_started event.
     // Silence playback locally, but never cancel an in-flight desktop move.
@@ -645,6 +662,8 @@ class Gemini {
     this.screen?.close();
     this.screen = null;
     this.ready = false;
+    this.stalledSince = 0;
+    this.stalledFloor = 0;
     this.connection = null;
     const ws = this.ws;
     this.ws = null;

@@ -491,7 +491,7 @@ async function media(kind, arg, fresh = false) {
     c.width,
     c.height,
   );
-  return kind === "crop" ? c.toDataURL() : c.toDataURL("image/jpeg", 0.88);
+  return kind === "crop" ? c.toDataURL() : c.toDataURL("image/jpeg", 0.8);
 }
 function record(seconds) {
   const started = performance.now();

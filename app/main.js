@@ -999,7 +999,7 @@ async function media(kind, arg) {
     }
     if (Math.max(width, height) > 1920)
       img = img.resize(width >= height ? { width: 1920 } : { height: 1920 });
-    return "data:image/jpeg;base64," + img.toJPEG(88).toString("base64");
+    return "data:image/jpeg;base64," + img.toJPEG(80).toString("base64");
   }
   return new Promise((resolve, reject) => {
     const id = ++requestId;

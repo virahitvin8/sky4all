@@ -1151,6 +1151,7 @@ test("overlapping NON_BLOCKING toolCall waits for active execution instead of pa
 
 test("google wire ignores modelTurn audio/pcm while keeping outputTranscription delta", () => {
   const wire = google("test-key", "gemini-4-live", "");
+  assert.equal(wire.setup(null).setup.generationConfig.speechConfig, undefined);
   const parsed = wire.read({
     serverContent: {
       modelTurn: {
@@ -1163,4 +1164,50 @@ test("google wire ignores modelTurn audio/pcm while keeping outputTranscription 
   assert.equal(parsed.audio, undefined);
   assert.equal(parsed.delta, "Minimized.");
   assert.equal(parsed.done, true);
+});
+
+test("transient WebSocket backlog pauses background frames instead of failing audio", async (t) => {
+  let now = 1000,
+    view = blue;
+  t.mock.method(performance, "now", () => now);
+  const { bot, errors } = setup(t, "gemini", { frame: async () => view });
+  const ws = await start(bot);
+  bot.audio(Buffer.alloc(640));
+  await flush();
+  const initialImages = ws.sent.filter((m) => m.realtimeInput?.video).length;
+  assert.equal(initialImages, 1);
+
+  // Temporary 1.5 MB burst drains inside 8s: audio keeps flowing and background video pauses.
+  view = red;
+  ws.bufferedAmount = 1.5 * 1024 * 1024;
+  now = 2500;
+  bot.audio(Buffer.alloc(640));
+  await bot.screen.update();
+  assert.deepEqual(errors, []);
+  assert.equal(
+    ws.sent.filter((m) => m.realtimeInput?.video).length,
+    initialImages,
+  );
+
+  // Active drainage below 1 MB resets the stall timer and resumes skipped frames.
+  ws.bufferedAmount = 256 * 1024;
+  now = 4500;
+  bot.audio(Buffer.alloc(640));
+  await bot.screen.update();
+  assert.deepEqual(errors, []);
+  assert.equal(
+    ws.sent.filter((m) => m.realtimeInput?.video).length,
+    initialImages + 1,
+  );
+
+  // Sustained undrained >1 MB backlog for >= 8s fails cleanly.
+  ws.bufferedAmount = 1.5 * 1024 * 1024;
+  now = 5000;
+  bot.audio(Buffer.alloc(640));
+  assert.deepEqual(errors, []);
+  now = 13500;
+  bot.audio(Buffer.alloc(640));
+  assert.deepEqual(errors, [
+    "Gemini Live upload stalled. Check your connection.",
+  ]);
 });
