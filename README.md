@@ -1,3 +1,12 @@
+# Skyfall
+
+**Skyfall** is a desktop AI agent for **Windows, macOS, and Linux** (forked from [`saadkamal/opensky`](https://github.com/saadkamal/opensky) and inspired by OpenAI Skydive).
+
+- **Builds:** Automated cross-platform CI in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) produces **Windows** (`.exe` / `.zip`), **macOS** (`.dmg` / `.zip`), and **Linux** (`.AppImage` / `.tar.gz`) packages.
+- **Local run:** `npm ci && npm start` (or `npm run dist:linux` on Linux).
+
+---
+
 <p align="center">
   <a href="https://saadkamal.github.io/opensky/"><img src="docs/banner.png" width="600" alt="Opensky — Your desktop, by voice or text."></a>
 </p>
