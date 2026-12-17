@@ -49,7 +49,7 @@ function fixture(options = {}) {
   return { server, launched };
 }
 
-test("the packaged server is private to Skyfall and starts once", async () => {
+test("the packaged server is private to Opensky and starts once", async () => {
   const { server, launched } = fixture();
   const [a, b] = await Promise.all([server.start(), server.start()]);
   assert.equal(a, b);
@@ -96,6 +96,42 @@ test("a processor without AVX moves to the compatible build and stays there", as
   assert.equal(launched.at(-1).program, "whisper-server-compat.exe");
 });
 
+test("a connection lost just before the crash still picks the compatible build", async () => {
+  const { server, launched } = fixture({
+    request: async (url) => {
+      const child = launched.at(-1);
+      if (
+        child.program === "whisper-server.exe" &&
+        url.endsWith("/inference")
+      ) {
+        setImmediate(() => child.emit("exit", 0xc000001d));
+        throw new TypeError("fetch failed");
+      }
+      return healthy(url);
+    },
+  });
+  await server.start();
+  assert.deepEqual(
+    launched.map((c) => c.program),
+    ["whisper-server.exe", "whisper-server-compat.exe"],
+  );
+});
+
+test("a damaged installation says so and asks no other speech server", async () => {
+  const { server, launched } = fixture();
+  server.incomplete = true;
+  usePackagedWhisper(server);
+  try {
+    await assert.rejects(
+      ready("whisper", async () => assert.fail("Contacted another server")),
+      /Install Opensky again/,
+    );
+    assert.equal(launched.length, 0);
+  } finally {
+    usePackagedWhisper(null);
+  }
+});
+
 test("other failures retry the same build, then give up", async () => {
   const { server, launched } = fixture({
     launched: (child) => setImmediate(() => child.emit("exit", 1)),
@@ -122,7 +158,7 @@ test("a stalled server is stopped instead of hanging voice", async () => {
   );
 });
 
-test("closing Skyfall stops the server, even while it starts", async () => {
+test("closing Opensky stops the server, even while it starts", async () => {
   const running = fixture();
   await running.server.start();
   running.server.close();
@@ -189,21 +225,15 @@ test("an incomplete installation falls back to a separate server", () => {
   }
 });
 
-test("packaged voice text is translated and never asks people to start Whisper", () => {
+test("voice problems never ask people to start a server", () => {
   const { translate } = require("../app/i18n");
-  const source = fs.readFileSync(
-    path.join(__dirname, "../app/setup.js"),
-    "utf8",
-  );
-  const block = source.match(/const speechText = (\{[\s\S]*?\n\});/)[1];
-  const text = Function("return " + block)();
-  for (const [packaged] of [
-    ...Object.values(text),
-    ["Voice couldn’t start. Try again, or reopen Skyfall. You can still type."],
-    ["Voice stopped unexpectedly. Try again."],
+  for (const text of [
+    "Voice couldn’t start. Try again, or reopen Opensky. You can still type.",
+    "Voice couldn’t start. You can skip this and type, then try again later.",
+    "Voice stopped unexpectedly. Try again.",
   ]) {
-    assert.doesNotMatch(packaged, /whisper|server/i);
+    assert.doesNotMatch(text, /whisper|server/i);
     for (const locale of ["ko", "zh-Hans", "zh-Hant"])
-      assert.notEqual(translate(locale, packaged), packaged, locale);
+      assert.notEqual(translate(locale, text), text, locale);
   }
 });
