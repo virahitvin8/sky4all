@@ -470,9 +470,20 @@ function change(name, value) {
   write(next);
   if (name === "automaticUpdates") updates.schedule(value);
   if (name === "show") applyPresence();
+  if (name === "speakMuted") {
+    live?.setMuted(!!value);
+    if (value) ui("silence");
+  }
   // These shape a session, so the next request starts a new one.
   if (
-    ["language", "preferences", "speed", "localVoice", "voice"].includes(name)
+    [
+      "language",
+      "preferences",
+      "speed",
+      "localVoice",
+      "voice",
+      "voiceName",
+    ].includes(name)
   )
     stop();
   refreshSettings();
@@ -524,6 +535,18 @@ function settings() {
     startedAtLogin,
     voice: config.voice !== false,
     autoListen: !!config.autoListen,
+    speakMuted: !!config.speakMuted,
+    voiceName: config.voiceName || "Aoede",
+    voices: [
+      "Aoede",
+      "Puck",
+      "Charon",
+      "Kore",
+      "Fenrir",
+      "Leda",
+      "Orus",
+      "Zephyr",
+    ],
     packagedVoice: !!whisper,
     onboarded: !!config.onboarded,
     setupStep: config.setupStep || "",
@@ -1470,6 +1493,10 @@ function connect() {
     ...(mode === "custom" ? { baseUrl: config.customBaseUrl } : {}),
     ...(mode === "here" ? { server: () => onDevice.start() } : {}),
     speed: config.speed,
+    voice: config.voiceName || "Aoede",
+    muted: !!config.speakMuted,
+    speak: (data) => ui("speak", data),
+    silence: () => ui("silence"),
     selected: (model) => {
       chosen = model;
       refreshSettings();
@@ -1557,6 +1584,18 @@ ipcMain.on("resize", (event, width, height) => {
   )
     return;
   position({ width, height });
+});
+ipcMain.on("move", (event, dx, dy) => {
+  if (
+    !bar ||
+    bar.isDestroyed() ||
+    event.sender !== bar.webContents ||
+    !Number.isFinite(dx) ||
+    !Number.isFinite(dy)
+  )
+    return;
+  const [x, y] = bar.getPosition();
+  bar.setPosition(Math.round(x + dx), Math.round(y + dy));
 });
 ipcMain.on("stop", (event, reason) => {
   if (setup?.trial) return setup.failedTrial();

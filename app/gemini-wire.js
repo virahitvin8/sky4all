@@ -96,6 +96,10 @@ function google(key, model, preferences, voice) {
         interrupted: content?.interrupted,
         cancelled: e.toolCallCancellation?.ids,
         delta: content?.outputTranscription?.text,
+        audio: content?.modelTurn?.parts
+          ?.filter((p) => p.inlineData?.mimeType?.startsWith("audio/pcm"))
+          .map((p) => p.inlineData.data)
+          .filter(Boolean),
         calls: e.toolCall?.functionCalls,
         done:
           content?.turnComplete && content.interactionStatus !== "IN_PROGRESS",

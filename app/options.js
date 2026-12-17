@@ -8,6 +8,18 @@ const options = {
   voice: flag,
   autoListen: flag,
   localVoice: flag,
+  speakMuted: flag,
+  voiceName: (value) =>
+    [
+      "Aoede",
+      "Puck",
+      "Charon",
+      "Kore",
+      "Fenrir",
+      "Leda",
+      "Orus",
+      "Zephyr",
+    ].includes(value),
   slow: flag,
   shareControls: flag,
   automaticUpdates: flag,

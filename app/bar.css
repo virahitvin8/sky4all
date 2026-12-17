@@ -14,11 +14,15 @@
   padding: 0 6px 0 7px;
 }
 #command img {
-  -webkit-app-region: drag;
   border-radius: var(--radius-small);
+  cursor: grab;
   flex: none;
   height: 28px;
+  user-select: none;
   width: 28px;
+}
+#command img:active {
+  cursor: grabbing;
 }
 #prompt {
   background: none;

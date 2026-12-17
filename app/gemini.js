@@ -411,6 +411,9 @@ class Gemini {
       }
       this.deadline(turn);
     }
+    if (e.audio?.length && !this.muted) {
+      for (const chunk of e.audio) this.speak?.(chunk);
+    }
     if (e.calls?.length) return this.execute(turn, e.calls);
     if (e.done) {
       // Native NON_BLOCKING tools close the originating model turn before
@@ -537,7 +540,12 @@ class Gemini {
       if (this.turn === turn) throw e;
     }
   }
+  setMuted(muted) {
+    this.muted = !!muted;
+    if (this.muted) this.silence?.();
+  }
   barge() {
+    this.silence?.();
     if (!this.turn) return;
     this.turn.controller.abort();
     this.turn = null;

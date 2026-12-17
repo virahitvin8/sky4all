@@ -313,6 +313,15 @@ const pages = {
         attempt((on) => set("voice", on)),
       ),
       opens(tr("Language"), languageName(prefs.language), () => go("language")),
+      toggles(
+        "Two-way voice (Speak replies)",
+        prefs.speakMuted
+          ? "One-way mode: Skyfall listens silently"
+          : "Two-way mode: Skyfall speaks back in your language",
+        !prefs.speakMuted,
+        attempt((on) => set("speakMuted", !on)),
+      ),
+      opens("Voice style", prefs.voiceName || "Aoede", () => go("voiceName")),
       prefs.voice &&
         toggles(
           tr("Start listening when Skyfall opens"),
@@ -385,6 +394,26 @@ const pages = {
     };
     find.oninput();
     return [find, list];
+  },
+  voiceName() {
+    const list = prefs.voices || [
+      "Aoede",
+      "Puck",
+      "Charon",
+      "Kore",
+      "Fenrir",
+      "Leda",
+      "Orus",
+      "Zephyr",
+    ];
+    return [
+      choices(
+        "Voice style",
+        list.map((v) => ({ value: v, title: v })),
+        prefs.voiceName || "Aoede",
+        attempt((v) => set("voiceName", v)),
+      ),
+    ];
   },
   ask() {
     const never = prefs.reviewMode === "never";
@@ -578,6 +607,7 @@ const titles = {
   switch: ["Switch AI", "ai"],
   voice: ["Voice", "main"],
   language: ["Language", "voice"],
+  voiceName: ["Voice style", "voice"],
   ask: ["Ask before", "main"],
   access: ["Access", "main"],
   shortcut: ["Shortcut", "main"],
