@@ -25,6 +25,23 @@
   <a href="#download"><img alt="Platforms" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Android-165d74"></a>
 </p>
 
+## Why I Built Skyfall (The Story)
+
+**Computers shouldn't feel complicated for my family or anyone else.** I built **Skyfall** by taking the voice-first desktop agent idea behind **OpenAI Skydive** and merging it with the open-source foundation of [**OpenSky**](https://github.com/saadkamal/opensky) — then extending it for everyday real-world use:
+
+- **Cross-Platform + Android APK**: Runs on macOS, Windows, Linux, and Android phones.
+- **Turbo Mode (`Never asks`)**: Lets you grant full control without constant confirmation popups on every click.
+- **Continuous Voice**: Turn on the mic once and speak tasks naturally without having to re-click the mic button.
+- **Cloud or 100% Offline**: Works with Gemini Live, ChatGPT (Codex), or completely private on-device Ollama + Whisper.
+
+<p align="center">
+  <a href="docs/demo/skyfall-story.mp4"><img src="docs/demo/skyfall-story.gif" width="640" alt="Skyfall Story — How I built Skyfall from OpenAI Skydive and OpenSky"></a>
+</p>
+
+<p align="center">
+  <a href="docs/demo/skyfall-story.mp4"><strong>Watch / Download the Full 720p Explainer Video (MP4 with audio &amp; subtitles)</strong></a> · <a href="scripts/render-explainer.py">Video Generator Script</a>
+</p>
+
 ## Download
 
 [Skyfall 0.8.0](https://github.com/virahitvin8/skyfall/releases/tag/v0.8.0) · [SHA-256 checksums](https://github.com/virahitvin8/skyfall/releases/download/v0.8.0/SHA256SUMS) · [Build from source](#build-from-source)
