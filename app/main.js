@@ -358,6 +358,7 @@ function settings() {
     customBaseUrl: config.customBaseUrl || "",
     language: languageCode(config.language),
     languages: languageCatalog(),
+    voice: config.voice || "Puck",
     preferences: config.preferences || "",
     slow: !!config.slow,
     reviewMode: config.reviewMode || "all",
@@ -1028,6 +1029,7 @@ function connect() {
     audioEnabled: !!config.routerAudio,
     localVoice: mode === "chatgpt" && !!config.localVoice,
     language: languageCode(config.language),
+    voice: config.voice || "Puck",
     preferences: [languageInstructions(config.language), config.preferences]
       .filter(Boolean)
       .join("\n"),
@@ -1114,6 +1116,11 @@ setupHandler("getKey", (_, id) => {
 });
 setupHandler("save", (_, prefs) => {
   const next = saveConfig(config, prefs, safeStorage, providerEnv);
+  if (typeof prefs.voice === "string" && /^[a-zA-Z]{2,32}$/.test(prefs.voice)) {
+    next.voice = prefs.voice;
+  } else if (config.voice) {
+    next.voice = config.voice;
+  }
   if (prefs.provider === "openrouter") {
     const entry = routerList?.find((m) => m.id === prefs.model);
     next.routerAudio = entry?.audio ?? prefs.model === defaults.openrouter;

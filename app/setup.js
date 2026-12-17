@@ -205,6 +205,9 @@ function capabilities() {
   const tiers =
     selected() === "chatgpt" && choices.find((m) => m.id === modelId())?.tiers;
   $("speedOptions").hidden = !tiers?.length;
+  $("voicePicker").hidden = selected() !== "gemini";
+  if (prefs.voice && $("voice").querySelector(`option[value="${prefs.voice}"]`))
+    $("voice").value = prefs.voice;
   $("speed").replaceChildren(
     new Option(tr("Use Codex settings"), ""),
     ...(tiers || []).map((t) => new Option(t.name, t.id)),
@@ -798,6 +801,7 @@ async function save(listen) {
       model: modelId(),
       baseUrl: id === "custom" ? customRoot : undefined,
       language: $("language").value,
+      voice: $("voice").value,
       speed: $("speed").value,
       localVoice: chatWhisper(),
       key: cred ? $("key").value.trim() : "",
