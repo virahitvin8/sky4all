@@ -3,7 +3,7 @@
   "productName": "Skyfall",
   "version": "0.8.0",
   "private": true,
-  "description": "Skyfall - Open-source AI desktop agent for Windows, macOS, and Linux (Skydive alternative)",
+  "description": "Control your desktop by voice or text",
   "author": "N. Akshit Vinay and Skyfall contributors",
   "main": "app/main.js",
   "scripts": {
