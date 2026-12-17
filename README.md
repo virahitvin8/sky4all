@@ -1,24 +1,24 @@
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="docs/banner.png" width="600" alt="Skyfall — Your desktop, by voice or text."></a>
+  <a href="https://virahitvin8.github.io/skyfall/"><img src="docs/banner.png" width="600" alt="Skyfall — Your desktop, by voice or text."></a>
 </p>
 
-# The best open-source alternative to OpenAI Skydive
+# Skyfall — Open-Source Alternative to OpenAI Skydive
 
-**Skyfall is a free AI desktop agent for macOS, Windows and Linux.** Tell it what to do by voice or text. It can open apps, point to buttons, click, scroll and type across windows. Use ChatGPT through Codex, stream your screen with Gemini Live or [run offline with Ollama and Whisper](docs/local.md).
+**Skyfall is a free AI desktop and mobile agent for macOS, Windows, Linux, and Android.** Tell it what to do by voice or text—it can open apps, point to buttons, click, scroll, and type across windows. Use ChatGPT through Codex, stream your screen with Gemini Live, or [run offline with Ollama and Whisper](docs/local.md).
 
-**[Download Skyfall](#download)** · [33-second demo](https://saadkamal.github.io/opensky/#demo) · [Quick start](#quick-start) · [Compare with Skydive](#opensky-vs-openai-skydive) · [FAQ](#frequently-asked-questions) · [74 languages](docs/languages/README.md)
+**[Download Skyfall](#download)** · [Website](https://virahitvin8.github.io/skyfall/) · [33-second demo](https://virahitvin8.github.io/skyfall/#demo) · [Quick start](#quick-start) · [FAQ](#frequently-asked-questions) · [74 languages](docs/languages/README.md)
 
 [Community discussions](https://github.com/virahitvin8/skyfall/discussions) · [Roadmap and where to help](ROADMAP.md) · [See what’s coming](design/SCREENS.md) · [Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [How decisions are made](GOVERNANCE.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="docs/demo/opensky.gif" width="640" alt="Asked to pull up reviews for a pink camera, Skyfall opens the review and spots that it covers the white version."></a>
+  <a href="https://virahitvin8.github.io/skyfall/#demo"><img src="docs/demo/opensky.gif" width="640" alt="Asked to pull up reviews for a pink camera, Skyfall opens the review and spots that it covers the white version."></a>
 </p>
 
 **“Can you pull up the reviews?”** I was shopping for a pink camera. Skyfall found the only review and pointed out that it was for the white version. [How I recorded it](#shopping-by-voice).
 
 <p align="center">
   <a href="https://github.com/virahitvin8/skyfall/actions/workflows/ci.yml"><img alt="Build and test" src="https://github.com/virahitvin8/skyfall/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/virahitvin8/skyfall/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/saadkamal/opensky?color=2768ed&amp;label=download"></a>
+  <a href="https://github.com/virahitvin8/skyfall/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/virahitvin8/skyfall?color=2768ed&amp;label=download"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1767d6"></a>
   <a href="docs/linux.md"><img alt="Omarchy setup" src="https://img.shields.io/badge/Omarchy-Hyprland-165d74"></a>
 </p>
@@ -338,7 +338,7 @@ Use Node.js 24 and npm. On Linux, install the [desktop tools](docs/linux.md) fir
 
 ```sh
 git clone https://github.com/virahitvin8/skyfall.git
-cd opensky
+cd skyfall
 node scripts/check-lockfile.js
 npm ci --ignore-scripts
 npm start
@@ -360,18 +360,12 @@ If you try Skyfall on a new desktop, I’d love to hear which shortcuts worked a
 
 I built Skyfall with **[GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) in Codex**. Astra wrote the app and tests, helped me cut latency and packaged the builds for all three platforms. [You choose the model](#choose-a-connection) when you run it.
 
-## License
-
-Skyfall is an independent project. You can use, change and fork the app under the [MIT license](LICENSE). The desktop drivers, tests and artwork are here too. You don’t need an Skyfall account or a private backend. Third-party tools, models and hosted services have their own terms. [Benchmark credits](demo/README.md#credits).
-
-Copyright 2026 Saad Kamal and Skyfall contributors.
-
----
-
 ## Credits & License
 
-- **Upstream Foundation:** Built from [Opensky](https://github.com/saadkamal/opensky) (MIT License) by Saad Kamal and contributors. Demo clips and benchmarks originate from the upstream Opensky project.
-- **Inspiration:** Inspired by OpenAI Skydive for live voice-and-screen desktop control.
+**Skyfall** is created by **N. Akshit Vinay** (`virahitvin8`) and contributors under the [MIT license](LICENSE).
+
+- **Inspired by OpenAI Skydive** (by **OpenAI**) for live voice-and-screen desktop interaction.
+- **Built on [Opensky](https://github.com/saadkamal/opensky)** (by **Saad Kamal** and contributors, MIT License) — thank you for creating the open-source foundation, demo clips, and benchmarks that helped make Skyfall possible.
 - **Local AI Engines:** Powered by [Ollama](https://ollama.com/) and [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT License).
 
-Licensed under the **MIT License** — see [LICENSE](LICENSE).
+Copyright 2026 N. Akshit Vinay, Saad Kamal, and Skyfall contributors. Licensed under the **MIT License** — see [LICENSE](LICENSE).
