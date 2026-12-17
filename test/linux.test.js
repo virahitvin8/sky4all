@@ -131,3 +131,19 @@ test("meta maps to logo for wtype on Hyprland and stays super for xdotool on X11
     ["xdotool", ["key", "--clearmodifiers", "super+d"], undefined, undefined],
   ]);
 });
+
+test("X11 synchronizes pointer position atomically with click targets", async () => {
+  const calls = [];
+  const driver = linux({}, async (...args) => calls.push(args));
+  await driver.move({ x: 320, y: 240 });
+  await driver.click({ x: 320, y: 240 }, "left", 1);
+  await driver.click({}, "right", 2);
+  assert.deepEqual(calls, [
+    ["xdotool", ["mousemove", "--sync", "320", "240"]],
+    [
+      "xdotool",
+      ["mousemove", "--sync", "320", "240", "click", "--repeat", "1", "1"],
+    ],
+    ["xdotool", ["click", "--repeat", "2", "3"]],
+  ]);
+});

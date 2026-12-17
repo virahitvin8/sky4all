@@ -77,7 +77,12 @@ if (process.platform === "linux") {
   for (const scenario of ["stale-hyprland", "no-display", "niri"]) {
     const { status, stderr, stdout } = require("node:child_process").spawnSync(
       process.execPath,
-      [probe, dir, scenario],
+      [
+        ...(process.argv.includes("--no-sandbox") ? ["--no-sandbox"] : []),
+        probe,
+        dir,
+        scenario,
+      ],
       { encoding: "utf8", timeout: 8000 },
     );
     assert.equal(status, scenario === "niri" ? 0 : 1, scenario + "\n" + stderr);
@@ -261,14 +266,11 @@ app
     await check('prefs.reviewMode === "matters"');
     await open("more");
     assert.equal(
-      (await prefs()).pointerMode,
-      process.platform === "win32" ? "standard" : "sensitive",
+      await run(
+        '[...$("settings").querySelectorAll(".ln")].some((el) => el.textContent.includes("Pause when I move the mouse"))',
+      ),
+      false,
     );
-    await run(
-      '[...$("settings").querySelectorAll(".seg button")].find((b) => b.textContent === "Less").click()',
-    );
-    await check('prefs.pointerMode === "controller"');
-    assert.equal(saved().pointerMode, "controller");
     // A value the app doesn't offer is refused, and nothing changes.
     for (const [name, value] of [
       ["reviewMode", "sometimes"],
@@ -530,7 +532,6 @@ app
     );
     await run('sky.invoke("set", "language", "ar")');
     await check('input.lang === "ar" && prefs.language === "ar"');
-    assert.equal((await prefs()).pointerMode, "controller");
 
     // The renderer and the frameless native window must agree on the size.
     // An invisible larger window could still intercept desktop clicks.
@@ -794,13 +795,13 @@ app
         height: 1080,
       });
       firstRead = true;
-      offset = 17;
+      offset = 200;
       items = null;
       await send("screenshot");
-      await check('mode==="paused" && said==="Paused. You took over."');
-      assert.equal(items, null);
+      await check('said==="Screenshot copied"');
+      assert.ok(items && items.length === 1);
       console.log(
-        "Controller drift accepted and deliberate takeover stopped input",
+        "Concurrent cursor movement never pauses or interrupts Sky4All",
       );
       await require("./smoke-workflows")({ bar, driver, send, check });
     } finally {

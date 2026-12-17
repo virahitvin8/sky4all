@@ -194,20 +194,32 @@ function linux(env = process.env, exec = run) {
         throw Error("Invalid pointer coordinates.");
       if (hypr)
         return dispatch("hl.dsp.cursor.move({ x = " + x + ", y = " + y + " })");
-      await exec("xdotool", ["mousemove", String(x), String(y)]);
+      await exec("xdotool", ["mousemove", "--sync", String(x), String(y)]);
     },
-    async click(_, button, count) {
+    async click(point, button, count) {
       supported();
       if (hypr) {
         for (let i = 0; i < count; i++)
           await exec("wlrctl", ["pointer", "click", button]);
-      } else
-        await exec("xdotool", [
-          "click",
-          "--repeat",
-          String(count),
-          button === "right" ? "3" : "1",
-        ]);
+      } else {
+        const btn = button === "right" ? "3" : "1";
+        if (
+          point &&
+          Number.isSafeInteger(point.x) &&
+          Number.isSafeInteger(point.y)
+        )
+          await exec("xdotool", [
+            "mousemove",
+            "--sync",
+            String(point.x),
+            String(point.y),
+            "click",
+            "--repeat",
+            String(count),
+            btn,
+          ]);
+        else await exec("xdotool", ["click", "--repeat", String(count), btn]);
+      }
     },
     async scroll(dy) {
       supported();

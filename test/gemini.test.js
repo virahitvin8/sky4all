@@ -998,3 +998,65 @@ test("only unique, confident, whole lines can refine a label", () => {
   assert.deepEqual(link(copy), { x: 150, y: 200 });
   assert.equal(link([...copy, ...copyLink]), null);
 });
+
+test("speaking during a pending click silences playback without aborting the move", async (t) => {
+  let release;
+  let silenced = 0;
+  const { bot, actions, cancelled, answers } = setup(t, "gemini", {
+    silence: () => silenced++,
+    act: (steps) => (
+      actions.push(steps),
+      new Promise((resolve) => (release = resolve))
+    ),
+  });
+  const ws = await start(bot);
+  await bot.ask("Click the middle cell");
+  const clickCall = {
+    id: "move1",
+    name: "desktop",
+    args: { steps: [{ action: "click", x: 500, y: 500, effect: "none" }] },
+  };
+  ws.message({
+    toolCall: { functionCalls: [clickCall] },
+    serverContent: { turnComplete: true },
+  });
+  await flush();
+  assert.equal(actions.length, 1);
+  ws.message({ voiceActivity: { type: "ACTIVITY_START" } });
+  ws.message({ serverContent: { interrupted: true } });
+  assert.equal(silenced, 2);
+  assert.equal(cancelled(), 0);
+  release("Executed");
+  await flush();
+  assert.equal(ws.sent.at(-1).toolResponse.functionResponses[0].id, "move1");
+  ws.message({
+    serverContent: {
+      outputTranscription: { text: "Clicked center." },
+      turnComplete: true,
+    },
+  });
+  assert.deepEqual(answers, ["Clicked center."]);
+});
+
+test("same action on a changed screen is not blocked as a duplicate", async (t) => {
+  const frames = [blue, red, blue, red];
+  const { bot, actions } = setup(t, "gemini", {
+    frame: async () => frames.shift() || red,
+  });
+  const ws = await start(bot);
+  await bot.ask("Click next");
+  const step = { action: "click", x: 500, y: 500, effect: "none" };
+  ws.message({
+    toolCall: {
+      functionCalls: [{ id: "c1", name: "desktop", args: { steps: [step] } }],
+    },
+  });
+  await flush();
+  ws.message({
+    toolCall: {
+      functionCalls: [{ id: "c2", name: "desktop", args: { steps: [step] } }],
+    },
+  });
+  await flush();
+  assert.equal(actions.length, 2);
+});

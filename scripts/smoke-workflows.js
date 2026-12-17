@@ -32,8 +32,7 @@ module.exports = async function testReplay({ bar, driver, send, check }) {
       assert.equal(data.kind, "frame");
       ipcMain.emit("result", {}, data.id, "synthetic frame " + ++frame);
     };
-    // With no other foreground window, Windows can leave the bar focused.
-    // Labels still display, but a mixed workflow must stop before any input.
+    // Retained focus and cursor movement never pause collaborative execution.
     driver.focus = () => {};
     bar.isFocused = () => true;
     await send('save workflow visual ["label Ready"]');
@@ -43,18 +42,19 @@ module.exports = async function testReplay({ bar, driver, send, check }) {
     await send('save workflow mixed ["label Ready","scroll down"]');
     await check('said==="Saved mixed"');
     await send("run workflow mixed");
-    await check('mode==="paused" && said==="Paused. You took over."');
-    assert.equal(frame, 0);
-    assert.deepEqual(scrolls, []);
+    await check('said==="Workflow complete"');
+    assert.equal(frame, 2);
+    assert.deepEqual(scrolls, [600]);
     bar.isFocused = original.isFocused;
-    console.log("Retained focus allows labels and blocks mixed workflows");
+    console.log("Retained focus allows collaborative workflows");
+    scrolls.length = 0;
     await send('save workflow twice ["scroll down","scroll down"]');
     await check('said==="Saved twice"');
     await send("run workflow twice");
-    await check('mode==="paused" && said==="Paused. You took over."');
-    assert.deepEqual(scrolls, [600]);
-    assert.equal(frame, 2);
-    console.log("Pointer takeover stopped workflow replay after one scroll");
+    await check('said==="Workflow complete"');
+    assert.deepEqual(scrolls, [600, 600]);
+    assert.ok(frame >= 5);
+    console.log("Concurrent cursor movement allows full workflow replay");
   } finally {
     driver.scroll = original.scroll;
     driver.move = original.move;

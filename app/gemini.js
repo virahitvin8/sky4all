@@ -50,11 +50,16 @@ class ScreenStream {
   }
   close() {
     clearTimeout(this.timer);
+    this.waitController?.abort();
     this.controller.abort();
     this.previous = null;
   }
+  wake() {
+    this.waitController?.abort();
+  }
   async update(inline = false) {
     const { signal } = this.controller;
+    if (inline) this.wake();
     while (this.reading) await this.reading;
     if (signal.aborted) return;
     clearTimeout(this.timer);
@@ -70,23 +75,53 @@ class ScreenStream {
         );
     }
   }
-  async capture(signal, inline) {
+  async refresh() {
+    const { signal } = this.controller;
+    if (
+      signal.aborted ||
+      !this.continuous ||
+      this.reading ||
+      performance.now() - this.lastSent < 250
+    )
+      return;
+    clearTimeout(this.timer);
+    this.reading = this.capture(signal, false, true);
+    try {
+      return await this.reading;
+    } finally {
+      this.reading = null;
+      if (!signal.aborted && this.continuous)
+        this.timer = setTimeout(
+          () => this.update().catch(this.error),
+          frameInterval,
+        );
+    }
+  }
+  async capture(signal, inline, immediate = false) {
     let frame = await this.frame(this.continuous);
     // Gemini's ordered content and tool responses accept an inline image.
     // This keeps a new observation tied to the exact request that needs it.
     if (inline && !signal.aborted) {
-      if (!frame?.startsWith(jpeg))
+      if (!frame) return null;
+      if (!frame.startsWith(jpeg))
         throw Error("Missing Gemini Live screen frame.");
       this.previous = frame;
       return frame.slice(jpeg.length);
     }
     if (signal.aborted || !frame || this.previous === frame) return;
-    const wait = this.lastSent + frameInterval - performance.now();
+    const wait = immediate
+      ? 0
+      : this.lastSent + frameInterval - performance.now();
     if (wait > 0) {
       // A just-completed action may still have the same view. In that case
       // we already returned above, without holding up the tool response.
-      await delay(Math.ceil(wait), null, { signal }).catch(() => {});
-      if (signal.aborted) return;
+      this.waitController = new AbortController();
+      const sleepSignal = AbortSignal.any([signal, this.waitController.signal]);
+      await delay(Math.ceil(wait), null, { signal: sleepSignal }).catch(
+        () => {},
+      );
+      this.waitController = null;
+      if (signal.aborted || sleepSignal.aborted) return;
       frame = await this.frame(this.continuous);
     }
     if (signal.aborted || !frame || this.previous === frame) return;
@@ -277,8 +312,8 @@ class Gemini {
       return this.fail("Gemini Live upload stalled. Check your connection.");
     this.send(this.wire.audio(data.toString("base64")));
     // OpenRouter can deliver speech_stopped without a speech_started event.
-    // Cancel a running batch locally while the provider detects the new turn.
-    if (!this.direct && this.turn) {
+    // Silence playback locally, but never cancel an in-flight desktop move.
+    if (!this.direct && this.turn && !this.turn.pending) {
       this.loud = isLoud(data) ? this.loud + 1 : 0;
       if (this.loud >= 4) this.barge();
     }
@@ -323,7 +358,7 @@ class Gemini {
     await this.connect();
     if (this.turn !== turn) return;
     const data = await this.screen.update(this.direct);
-    if (this.turn !== turn) return;
+    if (this.turn !== turn || (this.direct && !data)) return;
     if (!this.screen.previous?.startsWith(jpeg))
       throw Error("Gemini Live needs a JPEG screen frame.");
     this.expect(turn, text);
@@ -378,13 +413,23 @@ class Gemini {
       return this.renewIfIdle();
     }
     if (e.cost != null) this.cost?.(e.cost);
-    if (e.started) this.speaking = true;
-    if (
-      e.started ||
-      e.interrupted ||
-      e.cancelled?.some((id) => this.turn?.pending?.has(id))
-    ) {
+    if (e.started) {
+      this.speaking = true;
+      this.silence?.();
+      this.screen?.refresh().catch((err) => this.fail(err.message));
+    }
+    if (e.cancelled?.some((id) => this.turn?.pending?.has(id))) {
       this.barge();
+      return;
+    }
+    if (e.interrupted) {
+      this.silence?.();
+      if (this.turn && !this.turn.pending) {
+        this.turn.controller.abort();
+        this.turn = null;
+        clearTimeout(this.timer);
+        this.status("Listening…");
+      }
       return;
     }
     if (e.spoken && this.streaming) {
@@ -402,6 +447,7 @@ class Gemini {
       this.expect(turn, turn.heard);
     }
     if (e.delta) {
+      if (!turn.pending) turn.toolTurn = false;
       turn.reply += e.delta;
       this.status(turn.reply);
       // Audio playback can outlast the transcript by more than a second.
@@ -412,9 +458,10 @@ class Gemini {
       this.deadline(turn);
     }
     if (e.audio?.length && !this.muted) {
+      if (!turn.pending) turn.toolTurn = false;
       for (const chunk of e.audio) this.speak?.(chunk);
     }
-    if (e.calls?.length) return this.execute(turn, e.calls);
+    if (e.calls?.length) return this.execute(turn, e.calls, !!e.done);
     if (e.done) {
       // Native NON_BLOCKING tools close the originating model turn before
       // generating a follow-up. The router folds the calls into response.done.
@@ -436,7 +483,7 @@ class Gemini {
     this.disconnect();
     this.connect().catch((err) => this.fail(err.message));
   }
-  async execute(turn, calls) {
+  async execute(turn, calls, hadDone = false) {
     if (calls.every((c) => this.seen.has(c.id))) return;
     const single = !!(turn.builtin || turn.target);
     if (single && turn.pending) return;
@@ -468,8 +515,10 @@ class Gemini {
       } else batches[0] = [first];
     }
     // Live providers can retry an action with a new call ID before the
-    // updated screen arrives. Don't apply an identical input twice.
+    // updated screen arrives. Don't apply an identical input twice on the same view.
+    const sameFrame = turn.previousFrame === this.screen?.previous;
     const repeat =
+      sameFrame &&
       batches.flat().some((s) => s.action !== "wait") &&
       isDeepStrictEqual(turn.previous, batches);
     if (repeat && turn.skipped) {
@@ -480,9 +529,10 @@ class Gemini {
       return;
     }
     turn.previous = batches;
+    turn.previousFrame = this.screen?.previous;
     turn.skipped = repeat;
     turn.pending = ids;
-    turn.toolTurn = this.direct;
+    turn.toolTurn = this.direct && !hadDone;
     turn.rounds += calls.length;
     for (const id of ids) this.seen.add(id);
     const results = [];
@@ -528,7 +578,7 @@ class Gemini {
       }
       this.arm();
       const data = await this.screen.update(this.direct);
-      if (this.turn !== turn) return;
+      if (this.turn !== turn || (this.direct && !data)) return;
       const hint = this.observe && (await this.observe(this.screen.previous));
       if (this.turn !== turn) return;
       if (hint) results.at(-1).response.output += "\n" + hint;
@@ -551,7 +601,8 @@ class Gemini {
     this.turn = null;
     clearTimeout(this.timer);
     this.cancel();
-    this.done("Listening…");
+    if (this.streaming) this.status("Listening…");
+    else this.done("Listening…");
   }
   interrupt() {
     this.turn?.controller.abort();

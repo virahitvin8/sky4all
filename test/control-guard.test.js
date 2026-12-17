@@ -557,3 +557,18 @@ test("open aliases resolve to listed programs and still run without review", () 
     assert.equal(needsReview(step), false, text);
   }
 });
+
+test("never review mode uses pointer clicks directly without AT-SPI press or unverified pauses", async () => {
+  const { guard, events } = setup({
+    reviewMode: () => "never",
+    screen: ["before", "before", "before"],
+  });
+  await guard.observe("before");
+  const before = await guard.before(click, noop);
+  assert.deepEqual(before, { frame: "before" });
+  assert.deepEqual(events, []);
+  await guard.after(click, true);
+  assert.equal(guard.unverified, false);
+  assert.equal(guard.unverifiedClick, false);
+  await guard.before(click, noop);
+});

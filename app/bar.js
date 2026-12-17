@@ -39,7 +39,7 @@ function wantedWidth() {
   if (!$("sheet").hidden || !$("settings").hidden) return 352;
   if (mode === "idle" && (!hint || input.value))
     return over || input.value ? 320 : 240;
-  if (mode === "listening" && !said) return 190;
+  if (mode === "listening" && !said) return $("mute").hidden ? 190 : 228;
   const style = getComputedStyle(input);
   measure.font = style.font || style.fontSize + " sans-serif";
   const extra = { listening: 180, paused: 88 + $("carry").offsetWidth };
@@ -406,8 +406,37 @@ function capture() {
     };
     video.srcObject = s;
     await video.play();
+    await waitVideoReady();
   })();
   return opening;
+}
+async function waitVideoReady() {
+  if (video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0)
+    return;
+  await new Promise((resolve) => {
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clearInterval(poll);
+      clearTimeout(timer);
+      video.removeEventListener("loadeddata", check);
+      video.removeEventListener("canplay", check);
+      resolve();
+    };
+    const check = () => {
+      if (
+        video.readyState >= 2 &&
+        video.videoWidth > 0 &&
+        video.videoHeight > 0
+      )
+        finish();
+    };
+    const poll = setInterval(check, 20);
+    const timer = setTimeout(finish, 1500);
+    video.addEventListener("loadeddata", check);
+    video.addEventListener("canplay", check);
+  });
 }
 const frameCanvas = document.createElement("canvas");
 async function media(kind, arg, fresh = false) {
@@ -438,10 +467,12 @@ async function media(kind, arg, fresh = false) {
     });
     return blob.arrayBuffer();
   }
+  await waitVideoReady();
   const { videoWidth: w, videoHeight: h } = video;
+  if (!w || !h) throw Error("Sky4All couldn’t see the screen.");
   const c = kind === "crop" ? document.createElement("canvas") : frameCanvas;
   const r = kind === "crop" ? arg : { x: 0, y: 0, w: 1000, h: 1000 };
-  const scale = kind === "crop" ? 1 : Math.min(1, 1440 / Math.max(w, h));
+  const scale = kind === "crop" ? 1 : Math.min(1, 1920 / Math.max(w, h));
   const width = Math.max(1, Math.round(((w * r.w) / 1000) * scale));
   const height = Math.max(1, Math.round(((h * r.h) / 1000) * scale));
   if (c.width !== width) c.width = width;
@@ -457,7 +488,7 @@ async function media(kind, arg, fresh = false) {
     c.width,
     c.height,
   );
-  return kind === "crop" ? c.toDataURL() : c.toDataURL("image/jpeg", 0.78);
+  return kind === "crop" ? c.toDataURL() : c.toDataURL("image/jpeg", 0.88);
 }
 function record(seconds) {
   const started = performance.now();

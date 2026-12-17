@@ -52,6 +52,7 @@
 }
 .listening:not(.heard) #wave {
   flex: 1;
+  min-width: 0;
 }
 .heard #wave {
   width: 56px;

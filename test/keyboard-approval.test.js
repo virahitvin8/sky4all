@@ -187,7 +187,7 @@ test("Stop aborts a running X11 typing helper before any later step", async () =
   assert.deepEqual(desk.keys, []);
 });
 
-test("Stop and pointer takeover during a pending focus lookup prevent dispatch", async () => {
+test("Stop prevents dispatch during a pending focus lookup, while pointer movement continues", async () => {
   for (const stop of [true, false]) {
     const desk = desktop("linux");
     const lookup = Promise.withResolvers();
@@ -203,7 +203,12 @@ test("Stop and pointer takeover during a pending focus lookup prevent dispatch",
     if (stop) desk.cancel();
     else desk.x += 100;
     lookup.resolve("editor");
-    await assert.rejects(pending, stop ? /aborted|Cancelled/ : /took control/);
-    assert.deepEqual(desk.keys, []);
+    if (stop) {
+      await assert.rejects(pending, /aborted|Cancelled/);
+      assert.deepEqual(desk.keys, []);
+    } else {
+      await pending;
+      assert.deepEqual(desk.keys, [["editor", "enter"]]);
+    }
   }
 });

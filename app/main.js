@@ -102,13 +102,7 @@ const {
 const { paste } = require("./paste");
 const { portalDisplay, portalSource } = require("./gnome");
 const { Login, LOGIN_FLAG } = require("./login");
-const {
-  pointerMode,
-  movedDuringAction,
-  watchMovement,
-  alignWindowsPointer,
-  typeWindowsText,
-} = require("./input-guard");
+const { typeWindowsText } = require("./input-guard");
 const { language, translate } = require("./i18n");
 let locale = "en";
 const tr = (text, values) => translate(locale, text, values);
@@ -250,8 +244,6 @@ function problem(message) {
     if (!answered || answered.why === "stop") return;
     return end("notice", unanswered(answered.why, answered.effect, tr));
   }
-  if (original === "Paused · You took control")
-    return end("paused", tr("Paused. You took over."));
   // There is nothing to carry on, set up or switch to in local-only mode.
   if (waylandOnly)
     return end("notice", {
@@ -329,20 +321,11 @@ const guard = new Guard({
       },
     });
     if (allowed && keyboard && driver.waitForApprovalRelease) {
-      const origin = screen.getCursorScreenPoint();
       const window = driver.active();
       await driver.waitForApprovalRelease({
         signal: proposal.signal,
         interrupted: () =>
-          bar.isDestroyed() ||
-          bar.isFocused() ||
-          !window ||
-          driver.active() !== window ||
-          movedDuringAction(
-            config.pointerMode,
-            origin,
-            screen.getCursorScreenPoint(),
-          ),
+          bar.isDestroyed() || !window || driver.active() !== window,
       });
     }
     // The click on Allow belongs to the review. Subsequent input still pauses.
@@ -523,7 +506,6 @@ function settings() {
     shareControls: config.shareControls === true,
     // Only these desktops can name their buttons.
     controlNames: !driver.hypr && !driver.gnome,
-    pointerMode: pointerMode(config.pointerMode),
     speed: config.speed || "",
     shortcut,
     shortcutKeys: labels(shortcut),
@@ -1002,7 +984,7 @@ function listeningTip() {
     : tr("Sky4All · Listening");
 }
 function finish(message, kind = "done") {
-  if (guard.unverified || guard.unverifiedClick) {
+  if (reviewMode() !== "never" && (guard.unverified || guard.unverifiedClick)) {
     kind = "notice";
     message = unsure(tr);
   }
@@ -1023,41 +1005,12 @@ function finish(message, kind = "done") {
     }, 90000);
   }
 }
-// Only monitor physical input while a model is deciding what to do.
+// Collaborative desktop mode: never pause or interrupt when the user moves
+// their cursor, clicks, types, or interacts alongside Sky4All.
 const cursor = () =>
   compositor ? driver.cursor() : screen.getCursorScreenPoint();
-let monitor;
-function disarm() {
-  clearInterval(monitor);
-  monitor = null;
-}
-function arm() {
-  disarm();
-  const moved = watchMovement(config.pointerMode);
-  let reading = false;
-  const id = (monitor = setInterval(
-    async () => {
-      if (reading) return;
-      reading = true;
-      let current;
-      try {
-        current = await cursor();
-      } catch (e) {
-        if (id === monitor) stop(e.message);
-        return;
-      } finally {
-        reading = false;
-      }
-      if (id !== monitor) return;
-      if (bar.isDestroyed()) return disarm();
-      if (moved(current) || driver.typing() || bar.isFocused()) {
-        live?.interrupt();
-        finish(tr("Paused. You took over."), "paused");
-      }
-    },
-    driver.hypr ? 140 : 45,
-  ));
-}
+function disarm() {}
+function arm() {}
 let requestId = 0;
 const requests = new Map();
 ipcMain.on("result", (_, id, value, error) => requests.get(id)?.(value, error));
@@ -1090,9 +1043,9 @@ async function media(kind, arg) {
         })
         .toDataURL();
     }
-    if (Math.max(width, height) > 1440)
-      img = img.resize(width >= height ? { width: 1440 } : { height: 1440 });
-    return "data:image/jpeg;base64," + img.toJPEG(78).toString("base64");
+    if (Math.max(width, height) > 1920)
+      img = img.resize(width >= height ? { width: 1920 } : { height: 1920 });
+    return "data:image/jpeg;base64," + img.toJPEG(88).toString("base64");
   }
   return new Promise((resolve, reject) => {
     const id = ++requestId;
@@ -1212,21 +1165,11 @@ async function execute(steps, localOnly, resolveStep) {
   const token = epoch;
   const { signal } = guard;
   const bounds = compositor ? await driver.monitor() : primary().bounds;
-  const mode = pointerMode(config.pointerMode);
   let last = await cursor(),
     result = "";
-  const check = async (reviewed = false) => {
+  const check = async () => {
     if (token !== epoch) throw Error("Cancelled");
-    const current = await cursor();
-    if (reviewed) last = current;
-    if (token !== epoch) throw Error("Cancelled");
-    if (
-      movedDuringAction(mode, last, current) ||
-      bar.isFocused() ||
-      driver.typing()
-    )
-      throw Error("Paused · You took control");
-    return current;
+    return cursor();
   };
   for (const [index, step] of steps.entries()) {
     let s = step;
@@ -1240,16 +1183,14 @@ async function execute(steps, localOnly, resolveStep) {
     const a = s.action;
     if (token !== epoch) throw Error("Cancelled");
     const pointerInput = a.includes("click") || a === "scroll";
-    let observed;
     if (!["label", "line", "box", "open", "record"].includes(a))
-      observed = await check();
+      last = await check();
     status(doing(s));
-    // Approval may move the pointer. Preserve the original destination for
-    // model clicks that omitted a position. Explicit built-in commands keep
-    // their existing behavior, including the local scroll shortcut.
+    // Preserve the current pointer destination for model clicks that omitted a position.
     if (!localOnly && a.includes("click") && s.x == null) {
-      const x = ((last.x - bounds.x) * 1000) / bounds.width,
-        y = ((last.y - bounds.y) * 1000) / bounds.height;
+      const current = await cursor();
+      const x = ((current.x - bounds.x) * 1000) / bounds.width,
+        y = ((current.y - bounds.y) * 1000) / bounds.height;
       if (!(x >= 0 && y >= 0 && x < 1000 && y < 1000))
         throw Error("Pointer outside the primary display.");
       s = { ...s, x, y };
@@ -1265,7 +1206,6 @@ async function execute(steps, localOnly, resolveStep) {
         (await keyboardTarget(signal)) !== target
       )
         throw Error(tr("Paused · The target changed. Ask again."));
-      // A focus lookup can itself await a helper. Check takeover again.
       await check();
       if (process.platform === "win32" && driver.active() !== target)
         throw Error(tr("Paused · The target changed. Ask again."));
@@ -1281,7 +1221,7 @@ async function execute(steps, localOnly, resolveStep) {
       if (feedback) result = [result, feedback].filter(Boolean).join(" ");
     };
     if (before.pressed) {
-      await delay(55);
+      await delay(140);
       await verify();
       if (guard.unverified) break;
       continue;
@@ -1355,27 +1295,20 @@ async function execute(steps, localOnly, resolveStep) {
         if (frames > 1) await delay(12);
       }
       if (a.includes("click")) await delay(15);
-      if (
-        a.includes("click") ||
-        (a === "scroll" && process.platform === "win32")
-      )
-        observed = await check();
     }
     if (pointerInput) {
       if (visibility.park(last)) {
         await delay(35);
-        observed = await check();
+        await check();
       }
-      if (process.platform === "win32")
-        alignWindowsPointer(last, observed, screen, driver.move, mode);
     }
     if (a.includes("click")) {
       if (!localOnly) {
         await guard.recheck(before, s);
-        const current = await check();
-        if (process.platform === "win32")
-          alignWindowsPointer(last, current, screen, driver.move, mode);
+        await check();
       }
+      if (process.platform === "win32")
+        await driver.move(screen.dipToScreenPoint(last));
       await driver.click(
         last,
         a === "right_click" ? "right" : "left",
@@ -1436,7 +1369,8 @@ async function execute(steps, localOnly, resolveStep) {
       }
     }
     if (a === "type") guard.wrote(s.text);
-    if (!localOnly) await delay(config.slow ? 250 : 55);
+    if (!localOnly)
+      await delay(config.slow ? 250 : a.includes("click") ? 160 : 55);
     await verify();
     if (guard.unverified) break;
   }
@@ -1531,7 +1465,9 @@ function connect() {
         ? stop(message)
         : finish(
             tr(message),
-            acted && message.length <= 48 && !/[\n?]/.test(message)
+            acted &&
+              ((voice && !config.speakMuted && !/[\n?]/.test(message)) ||
+                (message.length <= 48 && !/[\n?]/.test(message)))
               ? "done"
               : "reply",
           ),
@@ -1800,21 +1736,14 @@ async function waylandCommand(event, input) {
   }
 }
 async function waitInputRelease(token) {
-  const origin = screen.getCursorScreenPoint();
   const window = driver.active?.();
   await driver.waitForEnterRelease({
     signal: guard.signal,
     interrupted: () =>
       token !== epoch ||
       bar?.isDestroyed() ||
-      bar?.isFocused() ||
       !window ||
-      driver.active?.() !== window ||
-      movedDuringAction(
-        config.pointerMode,
-        origin,
-        screen.getCursorScreenPoint(),
-      ),
+      driver.active?.() !== window,
   });
 }
 ipcMain.on("command", (event, input) => {
@@ -2047,7 +1976,8 @@ else
           }
           const video =
             sources.find((s) => s.display_id === String(primary().id)) ||
-            (sources.length === 1 ? sources[0] : null);
+            sources[0] ||
+            null;
           callback(video ? { video } : {});
         } catch {
           callback({});

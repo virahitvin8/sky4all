@@ -212,9 +212,13 @@ class Guard {
       mutates(step)
     )
       throw Error("Paused · Waiting for a new screen.");
+    const turbo = this.reviewMode() === "never";
     const click = step.action.includes("click");
     const item =
-      click && step.x != null && observation
+      click &&
+      step.x != null &&
+      observation &&
+      (!turbo || Array.isArray(observation.map))
         ? hit(await (observation.map ??= this.map()), step.x, step.y)
         : null;
     signal.throwIfAborted();
@@ -331,6 +335,18 @@ class Guard {
       frame === observation.frame ||
       (local && this.patchMatches(observation.frame, frame, step));
     let frame = await next();
+    if (this.reviewMode() === "never") {
+      if (unchanged(frame)) {
+        await this.delay(120);
+        frame = await next();
+      }
+      this.unverified = false;
+      this.unverifiedClick = false;
+      this.retry = null;
+      this.cached = { frame, at: performance.now() };
+      this.observation = { frame, map: null };
+      return changed;
+    }
     let same = unchanged(frame);
     if (same) {
       await this.delay(120);
