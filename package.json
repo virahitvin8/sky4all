@@ -3,7 +3,7 @@
   "productName": "Skyfall",
   "version": "0.8.0",
   "private": true,
-  "description": "Skyfall — Open-source AI desktop agent for Windows, macOS, and Linux (Skydive alternative)",
+  "description": "Skyfall - Open-source AI desktop agent for Windows, macOS, and Linux (Skydive alternative)",
   "author": "N. Akshit Vinay and Skyfall contributors",
   "main": "app/main.js",
   "scripts": {
@@ -168,11 +168,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/saadkamal/opensky.git"
+    "url": "git+https://github.com/virahitvin8/skyfall.git"
   },
-  "homepage": "https://github.com/saadkamal/opensky",
+  "homepage": "https://github.com/virahitvin8/skyfall",
   "bugs": {
-    "url": "https://github.com/saadkamal/opensky/issues"
+    "url": "https://github.com/virahitvin8/skyfall/issues"
   },
   "engines": {
     "node": ">=22.13.0"
