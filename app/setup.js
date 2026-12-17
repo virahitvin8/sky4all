@@ -39,7 +39,7 @@ const descriptions = {
 };
 const localProviders = ["studio", "minicpm", "ollama"];
 let localSpeech = false;
-// Opensky runs its own speech server on macOS and Windows. Elsewhere, or with a
+// Skyfall runs its own speech server on macOS and Windows. Elsewhere, or with a
 // custom port, people start Whisper themselves and need to know when to.
 const speechText = {
   checking: ["Starting voice…", "Checking local Whisper…"],
@@ -238,7 +238,7 @@ function updateCustomRoot() {
     );
   $("baseHint").textContent =
     hint ||
-    tr("Use HTTPS or a local server. Opensky adds {path}.", {
+    tr("Use HTTPS or a local server. Skyfall adds {path}.", {
       path: chatCompletionsPath(root),
     });
   $("key").disabled = !root || fromEnv;
@@ -278,7 +278,7 @@ function refreshVoice() {
       )
     : selected() === "minicpm"
       ? tr(
-          "Starts streaming mic audio and screen images to the local MiniCPM server when Opensky opens.",
+          "Starts streaming mic audio and screen images to the local MiniCPM server when Skyfall opens.",
         )
       : usesWhisper()
         ? tr(
@@ -286,7 +286,7 @@ function refreshVoice() {
           )
         : live
           ? tr(
-              "Opening Opensky will stream your mic and primary screen to {provider} until you stop. API charges may apply.",
+              "Opening Skyfall will stream your mic and primary screen to {provider} until you stop. API charges may apply.",
               {
                 provider:
                   selected() === "gemini"
@@ -296,10 +296,10 @@ function refreshVoice() {
             )
           : selected() === "api"
             ? tr(
-                "Starts streaming microphone audio to OpenAI when Opensky opens.",
+                "Starts streaming microphone audio to OpenAI when Skyfall opens.",
               )
             : tr(
-                "Starts the microphone when Opensky opens. Spoken commands and screen images go to {provider}.",
+                "Starts the microphone when Skyfall opens. Spoken commands and screen images go to {provider}.",
                 { provider: names[selected()] },
               );
   buttons();
@@ -642,7 +642,7 @@ async function checkPermission(name) {
         error: message(e),
       }) +
         (prefs.platform === "darwin"
-          ? tr(" After granting access, quit and reopen Opensky.")
+          ? tr(" After granting access, quit and reopen Skyfall.")
           : ""),
     );
   }
@@ -711,14 +711,14 @@ async function openSettings(saved, reconnect = false) {
   tested.clear();
   first = !prefs.onboarded;
   $("title").textContent = first
-    ? tr("Welcome to Opensky")
-    : tr("Opensky settings");
+    ? tr("Welcome to Skyfall")
+    : tr("Skyfall settings");
   $("subtitle").textContent = first
     ? tr("Choose a connection, then check access.")
     : tr("Manage your connection and desktop access.");
   $("command").hidden = $("identity").hidden = true;
   $("settings").hidden = false;
-  $("quitLabel").textContent = tr("Quit Opensky");
+  $("quitLabel").textContent = tr("Quit Skyfall");
   $("shortcut").textContent = prefs.shortcut;
   $("startAtLogin").checked = !!prefs.startAtLogin;
   $("startAtLogin").disabled =
@@ -727,7 +727,7 @@ async function openSettings(saved, reconnect = false) {
   $("loginError").hidden = !prefs.startAtLoginError;
   $("loginError").textContent = prefs.startAtLoginError || "";
   $("pointerMode").value = prefs.pointerMode;
-  $("appVersion").textContent = "Opensky " + prefs.version;
+  $("appVersion").textContent = "Skyfall " + prefs.version;
   $("updateRow").hidden = !prefs.packaged;
   $("automaticUpdates").checked = prefs.automaticUpdates;
   $("provider").value = prefs.provider;

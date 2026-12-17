@@ -17,7 +17,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Fetch and merge saadkamal/opensky
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Fetch, merge, rebrand, and verify before pushing
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -30,8 +35,7 @@ jobs:
           fi
 
           if ! git merge --no-edit upstream/main; then
-            # Preserve Skyfall branding on conflict in rebranded files; prefer upstream elsewhere
-            for f in package.json README.md .github/workflows/ci.yml; do
+            for f in package.json README.md .github/workflows/ci.yml .github/workflows/release.yml .github/workflows/sync-upstream.yml assets/icon.svg docs/banner.svg docs/social.svg; do
               if git diff --name-only --diff-filter=U | grep -qx "$f"; then
                 git checkout --ours "$f"
                 git add "$f"
@@ -42,6 +46,29 @@ jobs:
               git add "$f"
             done
             git commit --no-edit
+          fi
+
+          python3 -c '
+          import os
+          for root_dir in ["app", "scripts", "test"]:
+              for dirpath, _, filenames in os.walk(root_dir):
+                  for fn in filenames:
+                      if not fn.endswith((".js", ".html", ".json", ".py", ".css", ".ps1", ".sh")):
+                          continue
+                      p = os.path.join(dirpath, fn)
+                      with open(p, "r", encoding="utf-8") as f:
+                          s = f.read()
+                      if "Opensky" in s:
+                          with open(p, "w", encoding="utf-8") as f:
+                              f.write(s.replace("Opensky", "Skyfall"))
+          '
+          npm ci --ignore-scripts
+          npx prettier --write app scripts test package.json
+          npm run check
+
+          if ! git diff --quiet; then
+            git add -A
+            git commit -m "Apply Skyfall rebrand after upstream sync"
           fi
 
           git push origin main

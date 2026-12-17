@@ -11,7 +11,7 @@ function endpoint(name, env = process.env) {
     throw Error("Invalid local port for " + name + ".");
   return "http://127.0.0.1:" + port;
 }
-// The speech server packaged with Opensky. Without it, people run their own.
+// The speech server packaged with Skyfall. Without it, people run their own.
 let packaged = null;
 function usePackagedWhisper(server) {
   packaged = server;
@@ -99,7 +99,7 @@ async function ready(name, request = fetch, signal) {
   if (name === "whisper" && packaged) {
     const url = await packaged.start().catch(() => {
       throw new WhisperUnavailable(
-        "Voice couldn’t start. Try again, or reopen Opensky. You can still type.",
+        "Voice couldn’t start. Try again, or reopen Skyfall. You can still type.",
       );
     });
     signal?.throwIfAborted();

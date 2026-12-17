@@ -1191,12 +1191,12 @@ app
     );
     console.log("Korean settings and microphone recovery passed");
     console.log("Synthetic capture, crop and recording passed");
-    // Closing settings and exiting Opensky are deliberately separate actions.
+    // Closing settings and exiting Skyfall are deliberately separate actions.
     for (const [locale, label] of [
-      ["en", "Quit Opensky"],
-      ["zh-Hans", "退出 Opensky"],
-      ["zh-Hant", "結束 Opensky"],
-      ["ko-KR", "Opensky 종료"],
+      ["en", "Quit Skyfall"],
+      ["zh-Hans", "退出 Skyfall"],
+      ["zh-Hant", "結束 Skyfall"],
+      ["ko-KR", "Skyfall 종료"],
     ]) {
       await run(`setUiLanguage("${locale}"); openSettings()`);
       assert.equal(await run('$("quitLabel").textContent'), label);
@@ -1237,7 +1237,7 @@ app
     );
     await run('$("quit").click()');
     await quitting;
-    console.log("Settings Quit Opensky reaches app shutdown");
+    console.log("Settings Quit Skyfall reaches app shutdown");
     app.exit(process.exitCode || 0);
   })
   .catch((e) => {

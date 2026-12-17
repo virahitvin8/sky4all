@@ -27,7 +27,7 @@ function freePort() {
   });
 }
 
-// Runs the packaged speech server for as long as Opensky is open. It starts on
+// Runs the packaged speech server for as long as Skyfall is open. It starts on
 // first use, and a later request restarts it if it has stopped.
 class WhisperServer {
   constructor(
@@ -50,7 +50,7 @@ class WhisperServer {
   }
   // Resolves to the address of a server that has already transcribed a clip.
   start() {
-    if (this.closed) return Promise.reject(Error("Opensky is closing."));
+    if (this.closed) return Promise.reject(Error("Skyfall is closing."));
     if (this.url) return Promise.resolve(this.url);
     this.starting ??= this.launch().finally(() => (this.starting = null));
     return this.starting;
@@ -69,11 +69,11 @@ class WhisperServer {
           this.programs = this.programs.slice(1);
       }
     }
-    throw failure ?? Error("Opensky is closing.");
+    throw failure ?? Error("Skyfall is closing.");
   }
   async open(program) {
     const port = await freePort();
-    if (this.closed) throw Error("Opensky is closing.");
+    if (this.closed) throw Error("Skyfall is closing.");
     // Web pages can send requests to a local port, so the path is a secret.
     const path = "/" + randomBytes(16).toString("hex");
     const url = "http://127.0.0.1:" + port + path;
@@ -88,7 +88,7 @@ class WhisperServer {
       {
         cwd: this.dir,
         windowsHide: true,
-        // The server exits when this pipe closes, even if Opensky crashes.
+        // The server exits when this pipe closes, even if Skyfall crashes.
         stdio: ["pipe", "ignore", "ignore"],
       },
     );
