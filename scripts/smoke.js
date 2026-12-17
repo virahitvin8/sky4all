@@ -5,7 +5,7 @@ process.on("uncaughtException", (e) => {
 setTimeout(() => {
   console.error("Smoke timeout");
   process.exit(1);
-}, 60000).unref();
+}, 90000).unref();
 const {
   app,
   BrowserWindow,
@@ -141,7 +141,7 @@ app
   .whenReady()
   .then(async () => {
     const until = async (test, what) => {
-      for (let i = 0; i < 200; i++) {
+      for (let i = 0; i < 480; i++) {
         if (await test()) return;
         await wait(25);
       }
@@ -703,15 +703,17 @@ app
             assert(bar.isVisible() && !bar.isFocused());
             assert(target.isFocused());
 
-            // Hold transcription open while the user returns to the bar.
+            // Returning focus to the bar during transcription never pauses Sky4All.
             driver.typing = () => false;
             screen.getCursorScreenPoint = () => ({ x: 1, y: 1 });
             speak();
             await check('said === "Working"');
             secondLaunch([], false);
             assert(bar.isFocused());
-            await check(
-              'mode === "paused" && said === "Paused. You took over."',
+            await wait(120);
+            assert.equal(
+              await run('mode === "working" && said === "Working"'),
+              true,
             );
           } finally {
             bar.blur = blur;

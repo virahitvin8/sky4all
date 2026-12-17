@@ -615,7 +615,7 @@ handle("setup", async (action, value) => {
     const next = onboard(config);
     delete next.setupStep;
     write(next);
-    setup.close();
+    setImmediate(() => setup.close());
     refreshSettings();
     return show();
   }
