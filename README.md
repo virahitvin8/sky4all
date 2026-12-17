@@ -60,6 +60,10 @@ To package for Linux:
 npm run dist:linux
 ```
 
-## License
+## Credits & License
 
-MIT License — see [LICENSE](LICENSE).
+- **Upstream Foundation:** Built from [Opensky](https://github.com/saadkamal/opensky) (MIT License) by Saad Kamal and contributors.
+- **Inspiration:** Inspired by OpenAI Skydive's live voice-and-screen desktop workflow.
+- **Local AI Engines:** Powered by [Ollama](https://ollama.com/) and [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT License).
+
+Licensed under the **MIT License** — see [LICENSE](LICENSE).
