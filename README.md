@@ -32,6 +32,7 @@
 | macOS · Apple Silicon | [**Mac installer (.dmg)**](https://github.com/virahitvin8/skyfall/releases/download/v0.8.0/Skyfall-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/virahitvin8/skyfall/releases/download/v0.8.0/Skyfall-0.8.0-mac-arm64.zip) | Open the DMG and drag Skyfall to Applications. |
 | Windows · x64 | [**Windows installer (.exe)**](https://github.com/virahitvin8/skyfall/releases/download/v0.8.0/Skyfall-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/virahitvin8/skyfall/releases/download/v0.8.0/Skyfall-0.8.0-win-x64.zip) | Run Setup. For the ZIP, extract the whole folder and open `Skyfall.exe`. |
 | Linux · x64 | [**AppImage**](https://github.com/virahitvin8/skyfall/releases/download/v0.8.0/Skyfall-0.8.0-linux-x64.AppImage) · [tar.gz](https://github.com/virahitvin8/skyfall/releases/download/v0.8.0/Skyfall-0.8.0-linux-x64.tar.gz) | Install the [desktop tools](docs/linux.md) and make the AppImage executable. For tar.gz, extract it and run `./skyfall`. |
+| Android · APK | [**Android APK**](https://github.com/virahitvin8/skyfall/releases/download/v0.8.0/Skyfall-android.apk) | Install the APK, enable Accessibility Control & Microphone, enter your Gemini key, and pick a voice. |
 
 **The Mac and Windows downloads are signed.** Apple also notarized the Mac app and disk image.
 

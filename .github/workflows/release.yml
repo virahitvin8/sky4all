@@ -59,8 +59,34 @@ jobs:
             dist/Skyfall-*
             dist/latest*.yml
 
+  build-android:
+    name: Build · Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+
+      - name: Build Android APK
+        working-directory: android
+        run: |
+          gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../Skyfall-android.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skyfall-android
+          path: Skyfall-android.apk
+
   publish:
-    needs: build
+    needs: [build, build-android]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -78,7 +104,7 @@ jobs:
           gh release create "$TAG" Skyfall-* latest*.yml SHA256SUMS \
             --repo "${{ github.repository }}" \
             --title "Skyfall $TAG" \
-            --notes "Cross-platform Skyfall release for Windows, macOS, and Linux." \
+            --notes "Cross-platform Skyfall release for Windows, macOS, Linux, and Android." \
             --latest || \
           gh release upload "$TAG" Skyfall-* latest*.yml SHA256SUMS \
             --repo "${{ github.repository }}" \
