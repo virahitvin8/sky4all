@@ -1,5 +1,5 @@
 const { translate } = require("./i18n");
-const repository = "saadkamal/opensky";
+const repository = "virahitvin8/skyfall";
 const github = "https://github.com/" + repository + "/releases";
 const catalog =
   "https://api.github.com/repos/" + repository + "/releases?per_page=30";
@@ -50,7 +50,7 @@ function findUpdate(releases, current, platform, arch) {
       ],
     }[platform];
     if (!target) continue;
-    const prefix = "Opensky-" + version + "-";
+    const prefix = "Skyfall-" + version + "-";
     const file = prefix + target[0];
     const manual =
       platform === "linux"

@@ -1,0 +1,85 @@
+name: Release Skyfall
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.8.0)"
+        required: true
+        default: "v0.8.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build · ${{ matrix.os }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            platform: linux
+          - os: macos-latest
+            platform: mac
+          - os: windows-latest
+            platform: win
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      - name: Build Linux packages
+        if: matrix.platform == 'linux'
+        run: npm run dist:linux
+
+      - name: Build macOS packages
+        if: matrix.platform == 'mac'
+        run: npm run dist -- --mac --publish never
+
+      - name: Build Windows packages
+        if: matrix.platform == 'win'
+        run: npm run dist -- --win --publish never
+
+      - name: Upload release assets
+        uses: actions/upload-artifact@ea165f8d65b6e75b5404e7dd619886b746b57d4b # v4.6.2
+        with:
+          name: skyfall-${{ matrix.platform }}
+          path: |
+            dist/Skyfall-*
+            dist/latest*.yml
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a62e4e1241d040577f0f # v4.3.0
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          cd artifacts
+          sha256sum Skyfall-* > SHA256SUMS
+          gh release create "$TAG" Skyfall-* latest*.yml SHA256SUMS \
+            --repo "${{ github.repository }}" \
+            --title "Skyfall $TAG" \
+            --notes "Cross-platform Skyfall release for Windows, macOS, and Linux." \
+            --latest || \
+          gh release upload "$TAG" Skyfall-* latest*.yml SHA256SUMS \
+            --repo "${{ github.repository }}" \
+            --clobber

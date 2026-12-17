@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-labelledby="name">
-<title id="name">Opensky — Your desktop, by voice or text.</title>
+<title id="name">Skyfall — Your desktop, by voice or text.</title>
 <defs>
   <linearGradient id="sky" x1="0" y1="0" x2=".35" y2="1">
     <stop stop-color="#071d57"/><stop offset=".48" stop-color="#1252b6"/><stop offset="1" stop-color="#74c6ff"/>
@@ -10,7 +10,7 @@
   <linearGradient id="near" x2=".75" y2=".1"><stop stop-color="#051845"/><stop offset="1" stop-color="#1646a2"/></linearGradient>
   <filter id="shadow" x="-30%" y="-80%" width="160%" height="300%"><feGaussianBlur stdDeviation="17"/></filter>
   <clipPath id="frame"><rect width="1280" height="640"/></clipPath>
-  <path id="logo" d="M0 65 52 2q4-5 7 1l43 62-44-27zM20 75l38-28 29 20-30-7z"/>
+  <path id="logo" d="M12 8 56 36 86 10 62 52 88 76 50 58 14 74 38 42z"/>
   <path id="star" d="M-1 0H1M0-1V1" stroke="white" stroke-width="0.4" stroke-linecap="round"/>
 </defs>
 <g clip-path="url(#frame)">
@@ -31,7 +31,7 @@
 </g>
 <g fill="white" font-family="Arial, sans-serif">
 <use href="#logo" transform="translate(302 135) scale(1.19)"/>
-<text x="448" y="230" font-size="132" font-weight="700" letter-spacing="-7">Opensky</text>
+<text x="448" y="230" font-size="132" font-weight="700" letter-spacing="-7">Skyfall</text>
 <text x="640" y="312" text-anchor="middle" font-size="43" letter-spacing="-1" fill="#effaff">Your desktop, by voice or text.</text>
 </g>
 <g transform="translate(336 370) scale(1.11)">

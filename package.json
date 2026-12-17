@@ -3,8 +3,8 @@
   "productName": "Skyfall",
   "version": "0.8.0",
   "private": true,
-  "description": "Skyfall — AI desktop agent for Windows, macOS, and Linux (forked from saadkamal/opensky)",
-  "author": "Saad Kamal and Opensky contributors",
+  "description": "Skyfall — Open-source AI desktop agent for Windows, macOS, and Linux (Skydive alternative)",
+  "author": "N. Akshit Vinay and Skyfall contributors",
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",
