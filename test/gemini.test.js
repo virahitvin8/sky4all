@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const { EventEmitter } = require("node:events");
 const { setImmediate: flush } = require("node:timers/promises");
 const { Gemini } = require("../app/gemini");
+const { google } = require("../app/gemini-wire");
 const { translate } = require("../app/i18n");
 const { typeWindowsText } = require("../app/input-guard");
 const {
@@ -1097,4 +1098,69 @@ test("idle streaming turn timeout returns to listening cleanly without disconnec
   assert.deepEqual(errors, []);
   assert.equal(status.at(-1), "Listening…");
   assert.equal(ws.readyState, 1);
+});
+
+test("overlapping NON_BLOCKING toolCall waits for active execution instead of pausing", async (t) => {
+  let releaseFirst;
+  const { bot, actions, errors } = setup(t, "gemini", {
+    act: (steps) => {
+      actions.push(steps);
+      if (actions.length === 1)
+        return new Promise((resolve) => (releaseFirst = resolve));
+      return "Executed";
+    },
+  });
+  const ws = await start(bot);
+  await bot.ask("Do both clicks");
+  ws.message({
+    toolCall: {
+      functionCalls: [
+        {
+          id: "c1",
+          name: "desktop",
+          args: {
+            steps: [{ action: "click", x: 100, y: 100, effect: "none" }],
+          },
+        },
+      ],
+    },
+  });
+  await flush();
+  assert.equal(actions.length, 1);
+  ws.message({
+    toolCall: {
+      functionCalls: [
+        {
+          id: "c2",
+          name: "desktop",
+          args: {
+            steps: [{ action: "click", x: 200, y: 200, effect: "none" }],
+          },
+        },
+      ],
+    },
+  });
+  await flush();
+  assert.equal(actions.length, 1);
+  assert.deepEqual(errors, []);
+  releaseFirst("Executed");
+  await flush();
+  assert.equal(actions.length, 2);
+  assert.deepEqual(errors, []);
+});
+
+test("google wire ignores modelTurn audio/pcm while keeping outputTranscription delta", () => {
+  const wire = google("test-key", "gemini-4-live", "");
+  const parsed = wire.read({
+    serverContent: {
+      modelTurn: {
+        parts: [{ inlineData: { mimeType: "audio/pcm", data: "AAAA" } }],
+      },
+      outputTranscription: { text: "Minimized." },
+      turnComplete: true,
+    },
+  });
+  assert.equal(parsed.audio, undefined);
+  assert.equal(parsed.delta, "Minimized.");
+  assert.equal(parsed.done, true);
 });

@@ -10,8 +10,8 @@ class Visibility {
       this.win.showInactive();
   }
   park(point) {
-    if (this.win.isDestroyed() || !this.win.isVisible() || this.win.isFocused())
-      return false;
+    if (this.win.isDestroyed() || !this.win.isVisible()) return false;
+    if (!point && this.win.isFocused()) return false;
     if (point) {
       const b = this.win.getBounds();
       if (
@@ -21,6 +21,7 @@ class Visibility {
         point.y >= b.y + b.height
       )
         return false;
+      if (this.win.isFocused()) this.win.blur?.();
     }
     this.parked = true;
     this.win.hide();

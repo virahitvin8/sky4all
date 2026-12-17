@@ -313,15 +313,6 @@ const pages = {
         attempt((on) => set("voice", on)),
       ),
       opens(tr("Language"), languageName(prefs.language), () => go("language")),
-      toggles(
-        "Two-way voice (Speak replies)",
-        prefs.speakMuted
-          ? "One-way mode: Sky4All listens silently"
-          : "Two-way mode: Sky4All speaks back in your language",
-        !prefs.speakMuted,
-        attempt((on) => set("speakMuted", !on)),
-      ),
-      opens("Voice style", prefs.voiceName || "Aoede", () => go("voiceName")),
       prefs.voice &&
         toggles(
           tr("Start listening when Sky4All opens"),
@@ -394,26 +385,6 @@ const pages = {
     };
     find.oninput();
     return [find, list];
-  },
-  voiceName() {
-    const list = prefs.voices || [
-      "Aoede",
-      "Puck",
-      "Charon",
-      "Kore",
-      "Fenrir",
-      "Leda",
-      "Orus",
-      "Zephyr",
-    ];
-    return [
-      choices(
-        "Voice style",
-        list.map((v) => ({ value: v, title: v })),
-        prefs.voiceName || "Aoede",
-        attempt((v) => set("voiceName", v)),
-      ),
-    ];
   },
   ask() {
     const never = prefs.reviewMode === "never";

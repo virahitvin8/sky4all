@@ -3,7 +3,6 @@ const input = $("prompt");
 const panel = $("bar");
 const wave = new Wave($("wave"));
 $("gear").append(draw("gear"));
-$("mute").append(draw("speaker"));
 $("go").append(draw("mic"));
 $("stop").append(draw("stop"));
 
@@ -39,7 +38,7 @@ function wantedWidth() {
   if (!$("sheet").hidden || !$("settings").hidden) return 352;
   if (mode === "idle" && (!hint || input.value))
     return over || input.value ? 320 : 240;
-  if (mode === "listening" && !said) return $("mute").hidden ? 190 : 228;
+  if (mode === "listening" && !said) return 190;
   const style = getComputedStyle(input);
   measure.font = style.font || style.fontSize + " sans-serif";
   const extra = { listening: 180, paused: 88 + $("carry").offsetWidth };
@@ -96,12 +95,6 @@ function refresh() {
   $("wave").hidden = mode !== "listening";
   $("gear").hidden =
     busy || mode === "working" || mode === "recording" || !!prefs?.wayland;
-  $("mute").hidden = !!prefs?.wayland || prefs?.voice === false;
-  $("mute").replaceChildren(draw(prefs?.speakMuted ? "speakerOff" : "speaker"));
-  $("mute").title = prefs?.speakMuted
-    ? "One-way mode (Muted) — click to unmute"
-    : "Two-way mode (Speaking) — click to mute";
-  $("mute").setAttribute("aria-label", $("mute").title);
   $("carry").hidden = mode !== "paused";
   $("mark").hidden = !["working", "done"].includes(mode);
   $("mark").className = "st " + (mode === "done" ? "ok" : "go");
@@ -277,7 +270,6 @@ function releaseDisplay() {
 function reset() {
   release();
   clearTimeout(audioTimer);
-  silenceAudio();
   context?.close();
   context = null;
   stream?.getTracks().forEach((t) => t.stop());
@@ -519,44 +511,6 @@ function record(seconds) {
   announce(said);
   recordTimer = setInterval(tick, 500);
 }
-let playContext,
-  playNext = 0,
-  playSources = new Set();
-function silenceAudio() {
-  for (const src of playSources) {
-    try {
-      src.stop();
-    } catch {}
-  }
-  playSources.clear();
-  playNext = 0;
-}
-function playPcm24(base64) {
-  if (prefs?.speakMuted) return;
-  const bin = atob(base64);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  const view = new DataView(bytes.buffer);
-  const count = Math.floor(bytes.byteLength / 2);
-  if (!count) return;
-  if (!playContext || playContext.state === "closed")
-    playContext = new AudioContext({ sampleRate: 24000 });
-  if (playContext.state === "suspended") playContext.resume().catch(() => {});
-  const buffer = playContext.createBuffer(1, count, 24000);
-  const channel = buffer.getChannelData(0);
-  for (let i = 0; i < count; i++)
-    channel[i] = view.getInt16(i * 2, true) / 32768;
-  const src = playContext.createBufferSource();
-  src.buffer = buffer;
-  src.connect(playContext.destination);
-  const now = playContext.currentTime;
-  const start = Math.max(now, playNext);
-  playNext = start + buffer.duration;
-  playSources.add(src);
-  src.onended = () => playSources.delete(src);
-  src.start(start);
-}
-
 const logo = document.querySelector("#command img");
 let logoDrag = null;
 if (logo) {
@@ -599,11 +553,6 @@ if (logo) {
     }
   };
 }
-$("mute").onclick = () =>
-  sky
-    .invoke("set", "speakMuted", !prefs?.speakMuted)
-    .then(applyPrefs)
-    .catch(fail);
 
 sky.on("ui", async (name, data) => {
   switch (name) {
@@ -675,12 +624,6 @@ sky.on("ui", async (name, data) => {
       break;
     case "reset":
       reset();
-      break;
-    case "speak":
-      playPcm24(data);
-      break;
-    case "silence":
-      silenceAudio();
       break;
     case "release":
       release();

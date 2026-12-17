@@ -180,8 +180,6 @@ let bar,
   busy = false,
   epoch = 0,
   previous,
-  escapeTime = 0,
-  escapeTimer,
   idleTimer,
   clearMarks,
   stopActiveWatch;
@@ -453,20 +451,9 @@ function change(name, value) {
   write(next);
   if (name === "automaticUpdates") updates.schedule(value);
   if (name === "show") applyPresence();
-  if (name === "speakMuted") {
-    live?.setMuted(!!value);
-    if (value) ui("silence");
-  }
   // These shape a session, so the next request starts a new one.
   if (
-    [
-      "language",
-      "preferences",
-      "speed",
-      "localVoice",
-      "voice",
-      "voiceName",
-    ].includes(name)
+    ["language", "preferences", "speed", "localVoice", "voice"].includes(name)
   )
     stop();
   refreshSettings();
@@ -517,18 +504,6 @@ function settings() {
     startedAtLogin,
     voice: config.voice !== false,
     autoListen: !!config.autoListen,
-    speakMuted: !!config.speakMuted,
-    voiceName: config.voiceName || "Aoede",
-    voices: [
-      "Aoede",
-      "Puck",
-      "Charon",
-      "Kore",
-      "Fenrir",
-      "Leda",
-      "Orus",
-      "Zephyr",
-    ],
     packagedVoice: !!whisper,
     onboarded: !!config.onboarded,
     setupStep: config.setupStep || "",
@@ -924,26 +899,7 @@ async function release() {
   bar.blur();
   if (previous) driver.focus?.(previous);
 }
-function watchEscape() {
-  if (!globalShortcut.isRegistered("Escape"))
-    globalShortcut.register("Escape", () => {
-      const now = Date.now();
-      if (now - escapeTime < 1000) {
-        stop();
-        bar.hide();
-      } else {
-        stop();
-        watchEscape();
-        clearTimeout(escapeTimer);
-        escapeTimer = setTimeout(() => {
-          if (!busy && !voice && !numbers.active)
-            globalShortcut.unregister("Escape");
-        }, 1050);
-        end("note", tr("Stopped. Press Esc again to hide."));
-      }
-      escapeTime = now;
-    });
-}
+function watchEscape() {}
 function clearOverlay() {
   clearTimeout(clearMarks);
   if (overlay && !overlay.isDestroyed()) {
@@ -963,7 +919,6 @@ function stop(message = "") {
   numbers.clear();
   shortcuts.reset();
   clearTimeout(idleTimer);
-  clearTimeout(escapeTimer);
   cancel();
   live?.close();
   live = null;
@@ -974,7 +929,6 @@ function stop(message = "") {
   voice = busy = false;
   visibility?.restore();
   presence?.setToolTip("Sky4All");
-  globalShortcut.unregister("Escape");
   ui("reset");
   if (message) problem(message);
 }
@@ -1448,10 +1402,6 @@ function connect() {
     ...(mode === "custom" ? { baseUrl: config.customBaseUrl } : {}),
     ...(mode === "here" ? { server: () => onDevice.start() } : {}),
     speed: config.speed,
-    voice: config.voiceName || "Aoede",
-    muted: !!config.speakMuted,
-    speak: (data) => ui("speak", data),
-    silence: () => ui("silence"),
     selected: (model) => {
       chosen = model;
       refreshSettings();
@@ -1486,9 +1436,7 @@ function connect() {
         ? stop(message)
         : finish(
             tr(message),
-            acted &&
-              ((voice && !config.speakMuted && !/[\n?]/.test(message)) ||
-                (message.length <= 48 && !/[\n?]/.test(message)))
+            acted && message.length <= 48 && !/[\n?]/.test(message)
               ? "done"
               : "reply",
           ),
@@ -1916,7 +1864,6 @@ function cleanup() {
   stopActiveWatch?.();
   stopActiveWatch = null;
   clearTimeout(idleTimer);
-  clearTimeout(escapeTimer);
   clearTimeout(clearMarks);
   updates.schedule(false);
   driver.close?.();

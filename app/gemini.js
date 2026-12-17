@@ -491,9 +491,13 @@ class Gemini {
   }
   async execute(turn, calls, hadDone = false) {
     if (calls.every((c) => this.seen.has(c.id))) return;
+    while (turn.pending) {
+      await turn.running;
+      if (this.turn !== turn) return;
+      if (calls.every((c) => this.seen.has(c.id))) return;
+    }
     const single = !!(turn.builtin || turn.target);
-    if (single && turn.pending) return;
-    if (turn.pending || turn.rounds + calls.length > 200)
+    if (turn.rounds + calls.length > 200)
       throw Error("Paused. Ask to continue.");
     const ids = new Set();
     const batches = calls.map((c) => {
@@ -550,6 +554,8 @@ class Gemini {
     turn.toolTurn = this.direct && !hadDone;
     turn.rounds += calls.length;
     for (const id of ids) this.seen.add(id);
+    let finishRun;
+    turn.running = new Promise((resolve) => (finishRun = resolve));
     const results = [];
     try {
       // Live audio has no initial text turn. Keep the first lookup local.
@@ -603,6 +609,9 @@ class Gemini {
         this.send(message);
     } catch (e) {
       if (this.turn === turn) throw e;
+    } finally {
+      if (this.turn === turn) turn.pending = null;
+      finishRun();
     }
   }
   setMuted(muted) {

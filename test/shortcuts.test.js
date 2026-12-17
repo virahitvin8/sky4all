@@ -496,3 +496,11 @@ test("open still rejects web addresses and anything unlisted", () => {
       text,
     );
 });
+
+test("close tab commands map to primary+w shortcut", () => {
+  for (const input of ["close tab", "close this tab"]) {
+    const step = local(input);
+    assert.deepEqual(step, { action: "press", text: "primary+w" });
+    validate([step]);
+  }
+});

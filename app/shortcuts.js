@@ -3,6 +3,8 @@ const keys = {
   "new tab": "primary+t",
   "open a new tab": "primary+t",
   "open new tab": "primary+t",
+  "close tab": "primary+w",
+  "close this tab": "primary+w",
   "next tab": "ctrl+tab",
   "previous tab": "ctrl+shift+tab",
   "last tab": "primary+9",

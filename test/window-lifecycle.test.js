@@ -35,6 +35,9 @@ function fakeWindow() {
     setFocused: (value) => {
       focused = value;
     },
+    blur: () => {
+      focused = false;
+    },
     destroy: () => {
       destroyed = true;
     },
@@ -52,6 +55,11 @@ test("Windows first paint after voice startup keeps the target focused", () => {
   visibility.restore();
   win.setFocused(true);
   assert.equal(visibility.park(), false);
+  assert.equal(visibility.park({ x: 100, y: 50 }), true);
+  assert.equal(win.isVisible(), false);
+  assert.equal(win.isFocused(), false);
+  visibility.restore();
+  assert.equal(win.isVisible(), true);
 });
 
 test("first paint never reveals a Windows bar already parked for capture", () => {
