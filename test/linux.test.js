@@ -139,11 +139,8 @@ test("X11 synchronizes pointer position atomically with click targets", async ()
   await driver.click({ x: 320, y: 240 }, "left", 1);
   await driver.click({}, "right", 2);
   assert.deepEqual(calls, [
-    ["xdotool", ["mousemove", "--sync", "320", "240"]],
-    [
-      "xdotool",
-      ["mousemove", "--sync", "320", "240", "click", "--repeat", "1", "1"],
-    ],
+    ["xdotool", ["mousemove", "320", "240"]],
+    ["xdotool", ["mousemove", "320", "240", "click", "--repeat", "1", "1"]],
     ["xdotool", ["click", "--repeat", "2", "3"]],
   ]);
 });
@@ -153,11 +150,11 @@ test("X11 drag presses, interpolates, and releases left button even if interrupt
   const driver = linux({}, async (...args) => calls.push(args));
   await driver.drag({ x: 100, y: 200 }, { x: 500, y: 600 });
   assert.deepEqual(calls, [
-    ["xdotool", ["mousemove", "--sync", "100", "200", "mousedown", "1"]],
-    ["xdotool", ["mousemove", "--sync", "200", "300"]],
-    ["xdotool", ["mousemove", "--sync", "300", "400"]],
-    ["xdotool", ["mousemove", "--sync", "400", "500"]],
-    ["xdotool", ["mousemove", "--sync", "500", "600"]],
+    ["xdotool", ["mousemove", "100", "200", "mousedown", "1"]],
+    ["xdotool", ["mousemove", "200", "300"]],
+    ["xdotool", ["mousemove", "300", "400"]],
+    ["xdotool", ["mousemove", "400", "500"]],
+    ["xdotool", ["mousemove", "500", "600"]],
     ["xdotool", ["mouseup", "1"]],
   ]);
 
