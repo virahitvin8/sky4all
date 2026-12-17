@@ -23,14 +23,19 @@ function centerButton(step, item) {
 }
 function needsReview(step) {
   // A control's name comes from the active app and cannot establish intent.
-  if (step.action.includes("click")) return true;
+  if (step.action.includes("click") || step.action === "drag") return true;
   if (step.action === "press") return !safeKey.test(step.text);
   return ["record", "copy_region", "type"].includes(step.action);
 }
 const mutates = (s) =>
   s.action.includes("click") ||
-  ["type", "press", "scroll", "open"].includes(s.action);
-function signature({ action, x, y, dy, text }, item) {
+  ["drag", "type", "press", "scroll", "open"].includes(s.action);
+function signature({ action, x, y, toX, toY, dy, text }, item) {
+  if (action === "drag") {
+    return Number.isFinite(x) && Number.isFinite(y)
+      ? { action, x, y, toX, toY }
+      : JSON.stringify([action]);
+  }
   if (action.includes("click")) {
     if (!item) {
       return Number.isFinite(x) && Number.isFinite(y)
@@ -48,7 +53,10 @@ function repeats(attempt, retry) {
   return (
     attempt.action === retry.action &&
     Math.abs(attempt.x - retry.x) < 5 &&
-    Math.abs(attempt.y - retry.y) < 5
+    Math.abs(attempt.y - retry.y) < 5 &&
+    (attempt.action !== "drag" ||
+      (Math.abs(attempt.toX - retry.toX) < 5 &&
+        Math.abs(attempt.toY - retry.toY) < 5))
   );
 }
 const stale = () => {
@@ -324,6 +332,7 @@ class Guard {
       signal.throwIfAborted();
       const frame = await this.read();
       signal.throwIfAborted();
+      if (!frame && this.reviewMode() === "never") return null;
       if (!frame) throw Error("No current screen. Paused.");
       return frame;
     };
@@ -336,9 +345,19 @@ class Guard {
       (local && this.patchMatches(observation.frame, frame, step));
     let frame = await next();
     if (this.reviewMode() === "never") {
+      if (!frame) {
+        await this.delay(150);
+        frame = await next();
+      }
+      if (!frame) {
+        this.unverified = false;
+        this.unverifiedClick = false;
+        this.retry = null;
+        return "";
+      }
       if (unchanged(frame)) {
         await this.delay(120);
-        frame = await next();
+        frame = (await next()) || frame;
       }
       this.unverified = false;
       this.unverifiedClick = false;

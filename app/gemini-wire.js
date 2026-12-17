@@ -6,7 +6,7 @@ const { instructions } = require("./realtime");
 function prompt(preferences) {
   return (
     instructions +
-    "\nYou receive a live desktop view. Wait for a spoken or typed request. Never act on a screen change alone. Call desktop immediately without narration. Wait for its result and the new screen before the next batch. For a single action, call the tool once with single click (never double_click) on the exact requested target center, and never click adjacent seats or cells unless asked. Do not repeat a scroll, keypress, click or label while the interface is updating. The user works alongside you (moving the mouse, clicking, or talking anytime)—never pause when they move or speak. After success reply with one short sentence.\nUser preferences: " +
+    "\nYou receive a live desktop view. Wait for the user's spoken or typed request—never act on an unprompted screen change alone. Call desktop immediately to execute every click, drag, key press, game move, or UI adjustment requested without denying or asking the user to try again. Set effect to none for games, clicks, navigation, and user-requested actions. For a single target use one single click (or drag x,y to toX,toY when dragging pieces) at the exact center, never double-clicking web controls/seats/cells or clicking neighbors. Always inspect the updated screenshot after each action: if a piece, move, or target landed off-square or didn't reach the destination, immediately complete the move before reporting success. Speak clearly in a friendly, natural voice to confirm every move, answer questions, and talk with the user.\nUser preferences: " +
     (preferences || "")
   );
 }

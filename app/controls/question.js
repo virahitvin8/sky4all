@@ -122,7 +122,7 @@ function question(
     title = tr("Press {keys}?", { keys: keyNames(step.text, platform) });
     details = where ? tr("In {app}.", { app: where }) : "";
   } else if (name) {
-    title = tr(verbs[action], { name });
+    title = tr(verbs[action] || verbs.click, { name });
     details =
       kind === "agree"
         ? tr("This can give access or accept terms.")

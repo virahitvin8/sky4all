@@ -433,7 +433,7 @@ async function waitVideoReady() {
         finish();
     };
     const poll = setInterval(check, 20);
-    const timer = setTimeout(finish, 1500);
+    const timer = setTimeout(finish, 3000);
     video.addEventListener("loadeddata", check);
     video.addEventListener("canplay", check);
   });
@@ -468,7 +468,18 @@ async function media(kind, arg, fresh = false) {
     return blob.arrayBuffer();
   }
   await waitVideoReady();
-  const { videoWidth: w, videoHeight: h } = video;
+  let { videoWidth: w, videoHeight: h } = video;
+  if (
+    !w ||
+    !h ||
+    video.srcObject?.getVideoTracks()?.[0]?.readyState === "ended"
+  ) {
+    releaseDisplay();
+    await capture();
+    await waitVideoReady();
+    w = video.videoWidth;
+    h = video.videoHeight;
+  }
   if (!w || !h) throw Error("Sky4All couldn’t see the screen.");
   const c = kind === "crop" ? document.createElement("canvas") : frameCanvas;
   const r = kind === "crop" ? arg : { x: 0, y: 0, w: 1000, h: 1000 };

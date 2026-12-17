@@ -227,6 +227,7 @@ class LocalCommands {
 const actions = [
   "open",
   "move",
+  "drag",
   "click",
   "double_click",
   "right_click",
@@ -246,7 +247,7 @@ const maxSteps = 8;
 const tool = {
   type: "function",
   name: "desktop",
-  description: `Perform 1–${maxSteps} ordered actions per call, including waits. All positions and dimensions use 0 to 1000 on each axis. Inspect the new screen before the next batch.`,
+  description: `Perform 1–${maxSteps} ordered actions per call, including waits. All positions and dimensions use 0 to 1000 on each axis. For dragging (such as moving chess pieces, cards, or sliders), use drag with start x, y and destination toX, toY. Inspect the new screen before the next batch.`,
   parameters: {
     type: "object",
     required: ["steps"],
@@ -262,6 +263,14 @@ const tool = {
             action: { type: "string", enum: actions },
             x: number,
             y: number,
+            toX: {
+              ...number,
+              description: "Destination horizontal coordinate for drag",
+            },
+            toY: {
+              ...number,
+              description: "Destination vertical coordinate for drag",
+            },
             w: number,
             h: number,
             text: {
@@ -282,7 +291,7 @@ const tool = {
               type: "string",
               enum: effects,
               description:
-                "What this step itself causes. pay: buys, books or orders. delete: removes anything. send: sends, posts, publishes or shares. move: moves or renames files. run: runs a command. agree: accepts terms, installs or grants access. Otherwise none. Sky4All asks the person first.",
+                "What this step itself causes. Use none for games, clicks, moves, navigation, and user-requested UI adjustments; otherwise pay/delete/send/move/run/agree.",
             },
           },
         },
@@ -318,11 +327,17 @@ function validate(steps) {
     )
       throw Error("Record 1–15 seconds");
     if (
-      ["move", "label", "line", "box", "copy_region"].includes(a) ||
+      ["move", "drag", "label", "line", "box", "copy_region"].includes(a) ||
       x != null ||
       y != null
     ) {
       if (![x, y].every((n) => Number.isFinite(n) && n >= 0 && n <= 1000))
+        throw Error("Invalid position");
+    }
+    if (a === "drag") {
+      if (
+        ![s.toX, s.toY].every((n) => Number.isFinite(n) && n >= 0 && n <= 1000)
+      )
         throw Error("Invalid position");
     }
     if (

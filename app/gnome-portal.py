@@ -527,6 +527,19 @@ class Desktop:
             for state in (1, 0):
                 self.notify("NotifyPointerButton", "(oa{sv}iu)", button, state)
 
+    def drag(self, message):
+        src, dst = message["from"], message["to"]
+        self.move(src)
+        self.notify("NotifyPointerButton", "(oa{sv}iu)", BUTTONS["left"], 1)
+        try:
+            for i in range(1, 5):
+                x = round(src["x"] + (dst["x"] - src["x"]) * i / 4)
+                y = round(src["y"] + (dst["y"] - src["y"]) * i / 4)
+                self.move({"x": x, "y": y})
+                time.sleep(0.016)
+        finally:
+            self.notify("NotifyPointerButton", "(oa{sv}iu)", BUTTONS["left"], 0)
+
     def scroll(self, message):
         self.notify(
             "NotifyPointerAxisDiscrete", "(oa{sv}ui)", 0, int(message["steps"])
@@ -580,6 +593,7 @@ COMMANDS = (
     "settle",
     "move",
     "click",
+    "drag",
     "scroll",
     "press",
     "typable",

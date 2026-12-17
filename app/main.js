@@ -1104,6 +1104,7 @@ function doing({ action, text }) {
   return tr(
     {
       move: "Moving the mouse",
+      drag: "Moving the mouse",
       click: "Clicking",
       double_click: "Clicking",
       right_click: "Clicking",
@@ -1130,7 +1131,7 @@ function progress(text) {
   if (Object.hasOwn(steps, text)) return status(tr(steps[text]));
   ui("answering", text);
 }
-let executing;
+let executing, executingPromise;
 async function act(steps, localOnly = false) {
   validate(steps);
   if (!steps.every((s) => ["label", "line", "box", "wait"].includes(s.action)))
@@ -1140,17 +1141,25 @@ async function act(steps, localOnly = false) {
 // A workflow resolves names as the desktop changes. Keep ownership of the
 // desktop and the expected pointer for the entire sequence, including waits.
 async function runBatch(steps, localOnly, resolveStep) {
+  while (executing === epoch && executingPromise && !reviewing()) {
+    await executingPromise.catch(() => {});
+  }
   if (executing === epoch || reviewing())
     throw Error("Paused · Another action is pending.");
   const token = (executing = epoch);
+  const run = (executingPromise = execute(steps, localOnly, resolveStep));
   try {
-    return await execute(steps, localOnly, resolveStep);
+    return await run;
   } finally {
-    if (executing === token) executing = undefined;
+    if (executing === token) {
+      executing = undefined;
+      executingPromise = undefined;
+    }
   }
 }
 async function keyboardTarget(signal) {
   signal.throwIfAborted();
+  if (reviewMode() === "never") return null;
   let target;
   if (process.platform === "win32") target = driver.active();
   else if (driver.keyboardTarget) target = await driver.keyboardTarget(signal);
@@ -1182,7 +1191,7 @@ async function execute(steps, localOnly, resolveStep) {
     }
     const a = s.action;
     if (token !== epoch) throw Error("Cancelled");
-    const pointerInput = a.includes("click") || a === "scroll";
+    const pointerInput = a.includes("click") || a === "drag" || a === "scroll";
     if (!["label", "line", "box", "open", "record"].includes(a))
       last = await check();
     status(doing(s));
@@ -1272,15 +1281,16 @@ async function execute(steps, localOnly, resolveStep) {
     }
     if (mac && !systemPreferences.isTrustedAccessibilityClient(false))
       throw Error("Allow Accessibility in Settings to control apps.");
+    const place = (nx, ny) => ({
+      x:
+        bounds.x +
+        Math.min(bounds.width - 1, Math.round((nx * bounds.width) / 1000)),
+      y:
+        bounds.y +
+        Math.min(bounds.height - 1, Math.round((ny * bounds.height) / 1000)),
+    });
     if (s.x != null && (a === "move" || pointerInput)) {
-      const p = {
-        x:
-          bounds.x +
-          Math.min(bounds.width - 1, Math.round((s.x * bounds.width) / 1000)),
-        y:
-          bounds.y +
-          Math.min(bounds.height - 1, Math.round((s.y * bounds.height) / 1000)),
-      };
+      const p = place(s.x, s.y);
       const start = last;
       const frames = config.slow ? 16 : 1;
       for (let i = 1; i <= frames; i++) {
@@ -1301,6 +1311,15 @@ async function execute(steps, localOnly, resolveStep) {
         await delay(35);
         await check();
       }
+    }
+    if (a === "drag") {
+      if (!driver.drag) throw Error("Drag isn’t supported on this desktop.");
+      const end = place(s.toX, s.toY);
+      const toScreen = (pt) =>
+        mac || compositor ? pt : screen.dipToScreenPoint(pt);
+      await check();
+      await driver.drag(toScreen(last), toScreen(end));
+      last = end;
     }
     if (a.includes("click")) {
       if (!localOnly) {
@@ -1370,7 +1389,9 @@ async function execute(steps, localOnly, resolveStep) {
     }
     if (a === "type") guard.wrote(s.text);
     if (!localOnly)
-      await delay(config.slow ? 250 : a.includes("click") ? 160 : 55);
+      await delay(
+        config.slow ? 250 : a.includes("click") || a === "drag" ? 160 : 55,
+      );
     await verify();
     if (guard.unverified) break;
   }
@@ -2067,7 +2088,11 @@ else
     });
     function displayChanged() {
       if (bar.isDestroyed()) return;
-      if (busy || reviewing() || numbers.active || numberedEpoch === epoch)
+      if (
+        reviewing() ||
+        numbers.active ||
+        (reviewMode() !== "never" && (busy || numberedEpoch === epoch))
+      )
         stop(tr("Display changed. Ask again."));
       position();
     }

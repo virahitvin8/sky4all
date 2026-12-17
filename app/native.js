@@ -88,6 +88,17 @@ function quartz() {
           emit(e);
         }
     },
+    drag(from, to) {
+      emit(mouse(null, 1, from, 0));
+      for (let i = 1; i <= 5; i++) {
+        const pt = {
+          x: from.x + ((to.x - from.x) * i) / 5,
+          y: from.y + ((to.y - from.y) * i) / 5,
+        };
+        emit(mouse(null, 6, pt, 0));
+      }
+      emit(mouse(null, 2, to, 0));
+    },
     scroll: (dy) => emit(wheel(null, 0, 1, "int", -dy)),
     key(code, down, mask) {
       const e = keyboard(null, code, down);
@@ -144,6 +155,20 @@ function windows() {
       for (let i = 0; i < count; i++) {
         mouse(flag, 0, 0, 0, 0);
         mouse(flag * 2, 0, 0, 0, 0);
+      }
+    },
+    drag(from, to) {
+      if (!move(from.x, from.y))
+        throw Error("Windows could not move the pointer.");
+      mouse(2, 0, 0, 0, 0);
+      try {
+        for (let i = 1; i <= 5; i++) {
+          const x = Math.round(from.x + ((to.x - from.x) * i) / 5);
+          const y = Math.round(from.y + ((to.y - from.y) * i) / 5);
+          move(x, y);
+        }
+      } finally {
+        mouse(4, 0, 0, 0, 0);
       }
     },
     scroll: (dy) => mouse(2048, 0, 0, -dy >>> 0, 0),

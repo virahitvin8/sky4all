@@ -361,7 +361,7 @@ class Subscription {
       if (active.pending || id == null || active.seen?.has(id))
         throw Error("Paused · Duplicate or overlapping tool request.");
       (active.seen ??= new Set()).add(id);
-      if (p.tool !== "desktop" || ++active.rounds > 20)
+      if (p.tool !== "desktop" || ++active.rounds > 200)
         throw Error("Paused. Ask to continue.");
       const steps = p.arguments?.steps;
       // Codex can exceed the schema limit by appending a wait. Let it

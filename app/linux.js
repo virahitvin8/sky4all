@@ -1,6 +1,7 @@
 // Linux input is deliberately unprivileged. Never interpolate a prompt into a shell.
 const { execFile, spawn } = require("node:child_process");
 const { homedir } = require("node:os");
+const { setTimeout: wait } = require("node:timers/promises");
 const { gnome, isGnomeWayland } = require("./gnome");
 const { normalizeShortcut } = require("./commands");
 const { waylandCommands, scrollSteps } = require("./wayland");
@@ -219,6 +220,44 @@ function linux(env = process.env, exec = run) {
             btn,
           ]);
         else await exec("xdotool", ["click", "--repeat", String(count), btn]);
+      }
+    },
+    async drag(from, to) {
+      supported();
+      if (
+        !from ||
+        !to ||
+        ![from.x, from.y, to.x, to.y].every((n) => Number.isSafeInteger(n))
+      )
+        throw Error("Invalid pointer coordinates.");
+      if (hypr) {
+        await dispatch(
+          "hl.dsp.cursor.move({ x = " + from.x + ", y = " + from.y + " })",
+        );
+        await exec("wlrctl", ["pointer", "click", "left"]);
+        await dispatch(
+          "hl.dsp.cursor.move({ x = " + to.x + ", y = " + to.y + " })",
+        );
+        await exec("wlrctl", ["pointer", "click", "left"]);
+        return;
+      }
+      await exec("xdotool", [
+        "mousemove",
+        "--sync",
+        String(from.x),
+        String(from.y),
+        "mousedown",
+        "1",
+      ]);
+      try {
+        for (let i = 1; i <= 4; i++) {
+          const x = Math.round(from.x + ((to.x - from.x) * i) / 4);
+          const y = Math.round(from.y + ((to.y - from.y) * i) / 4);
+          await exec("xdotool", ["mousemove", "--sync", String(x), String(y)]);
+          await wait(16);
+        }
+      } finally {
+        await exec("xdotool", ["mouseup", "1"]).catch(() => {});
       }
     },
     async scroll(dy) {

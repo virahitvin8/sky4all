@@ -134,7 +134,7 @@ class ChatCompletions {
           }
         : { type: "text", text };
       const seen = new Set();
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < 200; i++) {
         this.arm();
         if (!dialogue) {
           this.status("Looking…");
@@ -231,7 +231,7 @@ class ChatCompletions {
           content: result || "Executed",
         });
       }
-      throw Error("Paused after 20 steps.");
+      throw Error("Paused after 200 steps.");
     } catch (e) {
       if (turn.signal.aborted) return;
       this.fail(

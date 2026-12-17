@@ -1060,3 +1060,41 @@ test("same action on a changed screen is not blocked as a duplicate", async (t) 
   await flush();
   assert.equal(actions.length, 2);
 });
+
+test("voice execute captures an initial frame automatically if background video has not resolved yet", async (t) => {
+  const { bot, actions, errors } = setup(t, "gemini", {
+    frame: async () => blue,
+  });
+  const ws = await start(bot);
+  bot.screen.previous = null;
+  bot.begin();
+  ws.message({
+    toolCall: {
+      functionCalls: [
+        {
+          id: "c1",
+          name: "desktop",
+          args: {
+            steps: [{ action: "click", x: 500, y: 500, effect: "none" }],
+          },
+        },
+      ],
+    },
+  });
+  await flush();
+  assert.deepEqual(errors, []);
+  assert.equal(actions.length, 1);
+});
+
+test("idle streaming turn timeout returns to listening cleanly without disconnecting voice", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const { bot, errors, status } = setup(t, "gemini");
+  const ws = await start(bot);
+  bot.audio(Buffer.alloc(640));
+  await Promise.resolve();
+  bot.begin();
+  t.mock.timers.tick(30000);
+  assert.deepEqual(errors, []);
+  assert.equal(status.at(-1), "Listening…");
+  assert.equal(ws.readyState, 1);
+});

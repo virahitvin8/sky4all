@@ -298,6 +298,13 @@ function gnome(options) {
         button: button === "right" ? "right" : "left",
         count,
       }),
+    drag: async (from, to) => {
+      if (
+        ![from?.x, from?.y, to?.x, to?.y].every((n) => Number.isSafeInteger(n))
+      )
+        throw Error("Invalid pointer coordinates.");
+      await portal.call("drag", { from, to });
+    },
     async scroll(dy) {
       if (!dy) return;
       const steps = Math.sign(dy) * Math.max(1, Math.round(Math.abs(dy) / 100));

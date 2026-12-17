@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { validate } = require("../app/commands");
-const { Guard, needsReview } = require("../app/controls/guard");
+const { Guard, mutates, needsReview } = require("../app/controls/guard");
 const { controlMap, hints, hit, cleanName } = require("../app/controls/map");
 const { Access } = require("../app/controls/platform");
 const { saveConfig, reviewModes } = require("../app/providers");
@@ -571,4 +571,27 @@ test("never review mode uses pointer clicks directly without AT-SPI press or unv
   assert.equal(guard.unverified, false);
   assert.equal(guard.unverifiedClick, false);
   await guard.before(click, noop);
+});
+
+test("drag validates coordinates and Turbo mode recovers when a post-action screen is temporarily empty", async () => {
+  const [step] = validate([
+    { action: "drag", x: 100, y: 200, toX: 300, toY: 400, effect: "none" },
+  ]);
+  assert.equal(mutates(step), true);
+  assert.equal(needsReview(step), true);
+  assert.throws(
+    () =>
+      validate([
+        { action: "drag", x: 100, y: 200, toX: 1200, toY: 400, effect: "none" },
+      ]),
+    /Invalid position/,
+  );
+  const { guard } = setup({
+    reviewMode: () => "never",
+    screen: ["", ""],
+  });
+  await guard.observe("before");
+  await guard.before(step, noop);
+  assert.equal(await guard.after(step, false), "");
+  assert.equal(guard.unverified, false);
 });

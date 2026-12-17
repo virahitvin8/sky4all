@@ -347,6 +347,12 @@ class Gemini {
         turn.pacing = 0;
         return;
       }
+      if (this.streaming && !this.closed && !turn.pending) {
+        this.turn = null;
+        clearTimeout(this.timer);
+        this.status("Listening…");
+        return;
+      }
       this.fail("Gemini Live timed out. Start again to retry.");
     };
     this.timer = setTimeout(expire, 30000);
@@ -487,7 +493,7 @@ class Gemini {
     if (calls.every((c) => this.seen.has(c.id))) return;
     const single = !!(turn.builtin || turn.target);
     if (single && turn.pending) return;
-    if (turn.pending || turn.rounds + calls.length > 20)
+    if (turn.pending || turn.rounds + calls.length > 200)
       throw Error("Paused. Ask to continue.");
     const ids = new Set();
     const batches = calls.map((c) => {
@@ -502,6 +508,10 @@ class Gemini {
       ids.add(c.id);
       return validate(c.args?.steps);
     });
+    if (!this.screen.previous) {
+      await this.screen.update(true);
+      if (this.turn !== turn) return;
+    }
     if (!this.screen.previous)
       throw Error("Waiting for a screen image. Retry your request.");
     if (single) {
@@ -515,12 +525,17 @@ class Gemini {
       } else batches[0] = [first];
     }
     // Live providers can retry an action with a new call ID before the
-    // updated screen arrives. Don't apply an identical input twice on the same view.
-    const sameFrame = turn.previousFrame === this.screen?.previous;
-    const repeat =
-      sameFrame &&
+    // updated screen arrives. Refresh once before skipping an identical input.
+    let sameFrame = turn.previousFrame === this.screen?.previous;
+    const sameSteps =
       batches.flat().some((s) => s.action !== "wait") &&
       isDeepStrictEqual(turn.previous, batches);
+    if (sameFrame && sameSteps) {
+      await this.screen.update(true);
+      if (this.turn !== turn) return;
+      sameFrame = turn.previousFrame === this.screen?.previous;
+    }
+    const repeat = sameFrame && sameSteps;
     if (repeat && turn.skipped) {
       this.turn = null;
       clearTimeout(this.timer);
