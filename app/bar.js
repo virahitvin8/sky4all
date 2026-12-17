@@ -89,7 +89,7 @@ function refresh() {
   input.placeholder =
     !$("sheet").hidden && $("sheet").dataset.kind === "reply"
       ? tr("Ask a follow-up…")
-      : hint || tr("Ask Skyfall…");
+      : hint || tr("Ask Sky4All…");
   $("words").hidden = idle || (mode === "listening" && !said);
   $("words").textContent = said;
   $("rec").hidden = !recording;

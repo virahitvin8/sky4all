@@ -1,4 +1,4 @@
-// Names the app that will receive a key or click. Skyfall uses this to tell a
+// Names the app that will receive a key or click. Sky4All uses this to tell a
 // search field from a terminal or a chat. It stays on this computer.
 let read;
 function mac() {

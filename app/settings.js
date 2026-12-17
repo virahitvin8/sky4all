@@ -145,10 +145,10 @@ const pages = {
       ),
       prefs.platform !== "linux" &&
         row(
-          tr("Show Skyfall in"),
+          tr("Show Sky4All in"),
           "",
           segments(
-            tr("Show Skyfall in"),
+            tr("Show Sky4All in"),
             [
               ["bar", tr(places[0])],
               ["dock", tr(places[1])],
@@ -316,15 +316,15 @@ const pages = {
       toggles(
         "Two-way voice (Speak replies)",
         prefs.speakMuted
-          ? "One-way mode: Skyfall listens silently"
-          : "Two-way mode: Skyfall speaks back in your language",
+          ? "One-way mode: Sky4All listens silently"
+          : "Two-way mode: Sky4All speaks back in your language",
         !prefs.speakMuted,
         attempt((on) => set("speakMuted", !on)),
       ),
       opens("Voice style", prefs.voiceName || "Aoede", () => go("voiceName")),
       prefs.voice &&
         toggles(
-          tr("Start listening when Skyfall opens"),
+          tr("Start listening when Sky4All opens"),
           prefs.hears === "ai" &&
             tr(
               "Your voice and screen go to {service} until you stop. This can cost money.",
@@ -435,7 +435,7 @@ const pages = {
           {
             value: "never",
             title: tr("Never") + " (Turbo)",
-            detail: tr("Skyfall acts without checking with you."),
+            detail: tr("Sky4All acts without checking with you."),
           },
         ],
         prefs.reviewMode,
@@ -475,13 +475,13 @@ const pages = {
       return [
         tip(
           tr(
-            "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens Skyfall.",
+            "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens Sky4All.",
           ),
         ),
       ];
     return [
       caps(prefs.shortcutKeys),
-      tip(tr("Opens and hides Skyfall from any app.")),
+      tip(tr("Opens and hides Sky4All from any app.")),
       two(btn("sec", tr("Change"), () => recordShortcut())),
     ];
   },
@@ -492,7 +492,7 @@ const pages = {
         tr("Quick commands that skip your AI"),
         () => go("commands"),
       ),
-      opens(tr("Instructions"), tr("How Skyfall should work with you"), () =>
+      opens(tr("Instructions"), tr("How Sky4All should work with you"), () =>
         go("instructions"),
       ),
       row(
@@ -583,7 +583,7 @@ const pages = {
   },
   updates() {
     return [
-      row("Skyfall " + prefs.version, prefs.updateProgress, ""),
+      row("Sky4All " + prefs.version, prefs.updateProgress, ""),
       prefs.packaged &&
         toggles(
           tr("Check every day"),

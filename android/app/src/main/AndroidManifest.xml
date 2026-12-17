@@ -18,7 +18,7 @@
         </activity>
 
         <service
-            android:name=".SkyfallAccessibilityService"
+            android:name=".Sky4AllAccessibilityService"
             android:exported="false"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>

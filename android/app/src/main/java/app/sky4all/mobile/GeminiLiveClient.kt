@@ -1,4 +1,4 @@
-package app.skyfall.mobile
+package app.sky4all.mobile
 
 import android.annotation.SuppressLint
 import android.media.AudioAttributes
@@ -93,7 +93,7 @@ class GeminiLiveClient(
                                 JSONArray().put(
                                     JSONObject().put(
                                         "text",
-                                        "You are Skyfall on Android. Help the user control their phone and answer concisely by voice."
+                                        "You are Sky4All on Android. Help the user control their phone and answer concisely by voice."
                                     )
                                 )
                             )
@@ -181,7 +181,7 @@ class GeminiLiveClient(
                 }
             }
             content.optJSONObject("outputTranscription")?.optString("text")?.let {
-                if (it.isNotBlank()) onTranscript("Skyfall: $it")
+                if (it.isNotBlank()) onTranscript("Sky4All: $it")
             }
             content.optJSONObject("inputTranscription")?.optString("text")?.let {
                 if (it.isNotBlank()) onTranscript("You: $it")
@@ -207,7 +207,7 @@ class GeminiLiveClient(
     }
 
     private fun executeTool(name: String, args: JSONObject?): String {
-        val svc = SkyfallAccessibilityService.instance
+        val svc = Sky4AllAccessibilityService.instance
             ?: return "Accessibility service is not enabled."
         val ok = when (name) {
             "tap" -> svc.tap(args?.optDouble("x", 0.0)?.toFloat() ?: 0f, args?.optDouble("y", 0.0)?.toFloat() ?: 0f)

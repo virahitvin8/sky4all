@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
 <defs>
-  <linearGradient id="skyfall-bg" x1="0" y1="0" x2="1" y2="1">
+  <linearGradient id="sky4all-bg" x1="0" y1="0" x2="1" y2="1">
     <stop stop-color="#0f172a"/>
     <stop offset=".5" stop-color="#312e81"/>
     <stop offset="1" stop-color="#0284c7"/>
   </linearGradient>
-  <linearGradient id="skyfall-streak" x1="0" y1="0" x2="1" y2="1">
+  <linearGradient id="sky4all-streak" x1="0" y1="0" x2="1" y2="1">
     <stop stop-color="#38bdf8"/>
     <stop offset="1" stop-color="#e0f2fe"/>
   </linearGradient>
 </defs>
-<rect width="128" height="128" rx="32" fill="url(#skyfall-bg)"/>
-<path fill="url(#skyfall-streak)" d="M26 30 70 58 100 32 76 74 102 98 64 80 28 96 52 64z"/>
+<rect width="128" height="128" rx="32" fill="url(#sky4all-bg)"/>
+<path fill="url(#sky4all-streak)" d="M26 30 70 58 100 32 76 74 102 98 64 80 28 96 52 64z"/>
 <circle cx="64" cy="96" r="7" fill="#fff"/>
 </svg>

@@ -50,20 +50,20 @@ function trouble(message, { connection, platform, tr, original = message }) {
   const id = kind(original, connection);
   const pages = {
     microphone: {
-      title: "Skyfall can’t hear you",
-      text: "Check that the microphone is on and that Skyfall may use it. You can still type.",
+      title: "Sky4All can’t hear you",
+      text: "Check that the microphone is on and that Sky4All may use it. You can still type.",
       left: dismiss("Type instead"),
       right: { label: "Turn on", act: "mic" },
     },
     access: {
-      title: "Skyfall isn’t allowed to click",
-      text: "Turn on “Click and type” and Skyfall will finish this for you.",
+      title: "Sky4All isn’t allowed to click",
+      text: "Turn on “Click and type” and Sky4All will finish this for you.",
       left: dismiss("Not now"),
       right: { label: "Turn on", act: "setup:access" },
     },
     protected: {
       title: "Windows protects this window",
-      text: "It’s running as administrator, so Skyfall can’t click here. You can do this step, then carry on.",
+      text: "It’s running as administrator, so Sky4All can’t click here. You can do this step, then carry on.",
       left: dismiss("Stop"),
       right: { label: "Carry on", act: "carry" },
     },
@@ -147,11 +147,11 @@ function unanswered(why, effect, tr) {
   return {
     id: timeout ? "timeout" : "cancelled",
     title: tr(
-      timeout ? "No answer, so Skyfall stopped" : stopped[effect] || "Stopped",
+      timeout ? "No answer, so Sky4All stopped" : stopped[effect] || "Stopped",
     ),
     text: tr(
       timeout
-        ? "Skyfall waits 24 seconds, then cancels to be safe."
+        ? "Sky4All waits 24 seconds, then cancels to be safe."
         : "Everything is still as it was, in case you cancelled by accident.",
     ),
     left: dismiss(tr("Discard")),
@@ -163,7 +163,7 @@ function unsure(tr) {
     id: "unsure",
     title: tr("Did that work?"),
     text: tr(
-      "Skyfall clicked, but nothing on screen changed. It stopped so it doesn’t click twice.",
+      "Sky4All clicked, but nothing on screen changed. It stopped so it doesn’t click twice.",
     ),
     left: dismiss(tr("Stop")),
     right: { label: tr("Look again"), act: "carry" },

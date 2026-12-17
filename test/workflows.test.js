@@ -251,12 +251,12 @@ test("locally transcribed workflows stay out of provider requests and history", 
       assert.fail,
     );
     for (const text of [
-      "Hey Skyfall, please list workflows.",
+      "Hey Sky4All, please list workflows.",
       "Could you run workflow sample with Apples?",
       "Hey, Open Sky, can you please run workflow sample with My  File?",
       "Please run workflow missing with private input.",
-      "Skyfall, please delete workflow sample.",
-      "Hey Skyfall, could you save workflow test []?",
+      "Sky4All, please delete workflow sample.",
+      "Hey Sky4All, could you save workflow test []?",
     ]) {
       client.speech.recognize = client.speech.transcript = async () => text;
       await client.ask(null, "audio");

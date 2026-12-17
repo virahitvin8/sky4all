@@ -19,7 +19,7 @@ function run(program, args, cwd) {
   });
   if (error?.code === "ENOENT")
     throw Error(
-      `${program} is required to build Skyfall's servers. Install Git, CMake and a C++ toolchain (Xcode Command Line Tools or Visual Studio Build Tools).`,
+      `${program} is required to build Sky4All's servers. Install Git, CMake and a C++ toolchain (Xcode Command Line Tools or Visual Studio Build Tools).`,
     );
   if (error) throw error;
   if (status) throw Error(`${program} exited with ${status}.`);

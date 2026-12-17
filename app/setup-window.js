@@ -93,7 +93,7 @@ class Setup {
       fullscreenable: false,
       hasShadow: mac,
       show: false,
-      title: "Skyfall",
+      title: "Sky4All",
       webPreferences: {
         preload: path.join(__dirname, "setup-preload.js"),
         sandbox: true,
@@ -222,7 +222,7 @@ class Setup {
     this.stopListening();
   }
 
-  /* Dragging Skyfall into a list in System Settings. macOS decides. Skyfall
+  /* Dragging Sky4All into a list in System Settings. macOS decides. Sky4All
      only watches whether the permission changed. */
   bundle() {
     const program = app.getPath("exe");

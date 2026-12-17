@@ -20,6 +20,18 @@ const options = {
       "Orus",
       "Zephyr",
     ].includes(value),
+  speakMuted: flag,
+  voiceName: (value) =>
+    [
+      "Aoede",
+      "Puck",
+      "Charon",
+      "Kore",
+      "Fenrir",
+      "Leda",
+      "Orus",
+      "Zephyr",
+    ].includes(value),
   slow: flag,
   shareControls: flag,
   automaticUpdates: flag,

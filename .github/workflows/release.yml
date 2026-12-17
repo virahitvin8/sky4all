@@ -1,4 +1,4 @@
-name: Release Skyfall
+name: Release Sky4All
 
 on:
   push:
@@ -54,9 +54,9 @@ jobs:
       - name: Upload release assets
         uses: actions/upload-artifact@v4
         with:
-          name: skyfall-${{ matrix.platform }}
+          name: sky4all-${{ matrix.platform }}
           path: |
-            dist/Skyfall-*
+            dist/Sky4All-*
             dist/latest*.yml
 
   build-android:
@@ -78,12 +78,12 @@ jobs:
         working-directory: android
         run: |
           gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../Skyfall-android.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../Sky4All-android.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: skyfall-android
-          path: Skyfall-android.apk
+          name: sky4all-android
+          path: Sky4All-android.apk
 
   publish:
     needs: [build, build-android]
@@ -100,12 +100,12 @@ jobs:
           TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           cd artifacts
-          sha256sum Skyfall-* > SHA256SUMS
-          gh release create "$TAG" Skyfall-* latest*.yml SHA256SUMS \
+          sha256sum Sky4All-* > SHA256SUMS
+          gh release create "$TAG" Sky4All-* latest*.yml SHA256SUMS \
             --repo "${{ github.repository }}" \
-            --title "Skyfall $TAG" \
-            --notes "Cross-platform Skyfall release for Windows, macOS, Linux, and Android." \
+            --title "Sky4All $TAG" \
+            --notes "Cross-platform Sky4All release for Windows, macOS, Linux, and Android." \
             --latest || \
-          gh release upload "$TAG" Skyfall-* latest*.yml SHA256SUMS \
+          gh release upload "$TAG" Sky4All-* latest*.yml SHA256SUMS \
             --repo "${{ github.repository }}" \
             --clobber

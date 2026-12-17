@@ -1,10 +1,10 @@
 {
-  "name": "skyfall",
-  "productName": "Skyfall",
+  "name": "sky4all",
+  "productName": "Sky4All",
   "version": "0.8.0",
   "private": true,
   "description": "Control your desktop by voice or text",
-  "author": "N. Akshit Vinay and Skyfall contributors",
+  "author": "N. Akshit Vinay and Sky4All contributors",
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",
@@ -21,7 +21,7 @@
     "design": "node scripts/design.js",
     "design:screens": "node scripts/start.js scripts/design-screens.js",
     "audit:deps": "node scripts/check-dependencies.js && npm audit --include=dev --include=optional --include=peer --audit-level=moderate && npm audit signatures",
-    "dist:linux": "electron-builder --linux AppImage --x64 --publish never --config.appImage.artifactName='Skyfall-${version}-linux-x64.${ext}' && electron-builder --linux tar.gz --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage --x64 --publish never --config.appImage.artifactName='Sky4All-${version}-linux-x64.${ext}' && electron-builder --linux tar.gz --x64 --publish never",
     "test:chatgpt": "node scripts/start.js scripts/check-chatgpt.js",
     "test:gnome": "node scripts/start.js scripts/check-gnome.js",
     "test:gemini": "node scripts/check-gemini.js",
@@ -36,7 +36,7 @@
     "costs": "node scripts/costs.js"
   },
   "build": {
-    "appId": "app.skyfall.desktop",
+    "appId": "app.sky4all.desktop",
     "files": [
       "app/**",
       "assets/**",
@@ -45,7 +45,7 @@
     "npmRebuild": false,
     "publish": {
       "provider": "generic",
-      "url": "https://github.com/virahitvin8/skyfall/releases/latest/download/",
+      "url": "https://github.com/virahitvin8/sky4all/releases/latest/download/",
       "publisherName": [
         "Monstar Lab Pte Ltd"
       ]
@@ -81,7 +81,7 @@
         "\\.(pak|bin|dat|car|asar|icns)$"
       ],
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Skyfall listens while voice control is active."
+        "NSMicrophoneUsageDescription": "Sky4All listens while voice control is active."
       },
       "files": [
         "app/**",
@@ -143,7 +143,7 @@
         "tar.gz"
       ],
       "category": "Utility",
-      "executableName": "skyfall",
+      "executableName": "sky4all",
       "files": [
         "app/**",
         "assets/**",
@@ -156,7 +156,7 @@
         "assets/icon.png"
       ]
     },
-    "artifactName": "Skyfall-${version}-${os}-${arch}.${ext}",
+    "artifactName": "Sky4All-${version}-${os}-${arch}.${ext}",
     "extraResources": [
       "LICENSE"
     ],
@@ -168,7 +168,7 @@
       "oneClick": true,
       "perMachine": false,
       "packElevateHelper": false,
-      "artifactName": "Skyfall-${version}-win-${arch}-Setup.exe"
+      "artifactName": "Sky4All-${version}-win-${arch}-Setup.exe"
     }
   },
   "devDependencies": {
@@ -189,11 +189,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/virahitvin8/skyfall.git"
+    "url": "git+https://github.com/virahitvin8/sky4all.git"
   },
-  "homepage": "https://github.com/virahitvin8/skyfall",
+  "homepage": "https://github.com/virahitvin8/sky4all",
   "bugs": {
-    "url": "https://github.com/virahitvin8/skyfall/issues"
+    "url": "https://github.com/virahitvin8/sky4all/issues"
   },
   "engines": {
     "node": ">=22.13.0"

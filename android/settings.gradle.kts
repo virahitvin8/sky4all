@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Skyfall"
+rootProject.name = "Sky4All"
 include(":app")

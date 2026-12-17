@@ -1,33 +1,33 @@
 <p align="center">
-  <a href="https://virahitvin8.github.io/skyfall/"><img src="docs/banner.png" width="600" alt="Skyfall — Your desktop, by voice or text."></a>
+  <a href="https://virahitvin8.github.io/sky4all/"><img src="docs/banner.png" width="600" alt="Sky4All — Your desktop, by voice or text."></a>
 </p>
 
-# Skyfall — Open-Source Alternative to OpenAI Skydive
+# Sky4All — Open-Source Alternative to OpenAI Skydive
 
-**Skyfall is a free AI desktop and mobile agent for macOS, Windows, Linux, and Android.** Tell it what to do by voice or text—it can open apps, point to buttons, click, scroll, and type across windows. Use ChatGPT through Codex, stream your screen with Gemini Live, or [run offline with Ollama and Whisper](docs/local.md).
+**Sky4All is a free AI desktop and mobile agent for macOS, Windows, Linux, and Android.** Tell it what to do by voice or text—it can open apps, point to buttons, click, scroll, and type across windows. Use ChatGPT through Codex, stream your screen with Gemini Live, or [run offline with Ollama and Whisper](docs/local.md).
 
-**[Download Skyfall](#download)** · [Website](https://virahitvin8.github.io/skyfall/) · [33-second demo](https://virahitvin8.github.io/skyfall/#demo) · [Quick start](#quick-start) · [FAQ](#frequently-asked-questions) · [74 languages](docs/languages/README.md)
+**[Download Sky4All](#download)** · [Website](https://virahitvin8.github.io/sky4all/) · [33-second demo](https://virahitvin8.github.io/sky4all/#demo) · [Quick start](#quick-start) · [FAQ](#frequently-asked-questions) · [74 languages](docs/languages/README.md)
 
-[Community discussions](https://github.com/virahitvin8/skyfall/discussions) · [Roadmap and where to help](ROADMAP.md) · [See what’s coming](design/SCREENS.md) · [Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [How decisions are made](GOVERNANCE.md)
+[Community discussions](https://github.com/virahitvin8/sky4all/discussions) · [Roadmap and where to help](ROADMAP.md) · [See what’s coming](design/SCREENS.md) · [Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [How decisions are made](GOVERNANCE.md)
 
 <p align="center">
-  <a href="https://virahitvin8.github.io/skyfall/#demo"><img src="docs/demo/opensky.gif" width="640" alt="Asked to pull up reviews for a pink camera, Skyfall opens the review and spots that it covers the white version."></a>
+  <a href="https://virahitvin8.github.io/sky4all/#demo"><img src="docs/demo/opensky.gif" width="640" alt="Asked to pull up reviews for a pink camera, Sky4All opens the review and spots that it covers the white version."></a>
 </p>
 
-**“Can you pull up the reviews?”** I was shopping for a pink camera. Skyfall found the only review and pointed out that it was for the white version. [How I recorded it](#shopping-by-voice).
+**“Can you pull up the reviews?”** I was shopping for a pink camera. Sky4All found the only review and pointed out that it was for the white version. [How I recorded it](#shopping-by-voice).
 
 <p align="center">
-  <a href="https://github.com/virahitvin8/skyfall/actions/workflows/ci.yml"><img alt="Build and test" src="https://github.com/virahitvin8/skyfall/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/virahitvin8/skyfall/actions/workflows/release.yml"><img alt="Release Skyfall" src="https://github.com/virahitvin8/skyfall/actions/workflows/release.yml/badge.svg"></a>
-  <a href="https://virahitvin8.github.io/skyfall/"><img alt="GitHub Pages" src="https://img.shields.io/badge/website-live-2768ed"></a>
-  <a href="https://github.com/virahitvin8/skyfall/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/virahitvin8/skyfall?color=2768ed&amp;label=download"></a>
+  <a href="https://github.com/virahitvin8/sky4all/actions/workflows/ci.yml"><img alt="Build and test" src="https://github.com/virahitvin8/sky4all/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/virahitvin8/sky4all/actions/workflows/release.yml"><img alt="Release Sky4All" src="https://github.com/virahitvin8/sky4all/actions/workflows/release.yml/badge.svg"></a>
+  <a href="https://virahitvin8.github.io/sky4all/"><img alt="GitHub Pages" src="https://img.shields.io/badge/website-live-2768ed"></a>
+  <a href="https://github.com/virahitvin8/sky4all/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/virahitvin8/sky4all?color=2768ed&amp;label=download"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1767d6"></a>
   <a href="#download"><img alt="Platforms" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Android-165d74"></a>
 </p>
 
-## Why I Built Skyfall (The Story)
+## Why I Built Sky4All (The Story)
 
-**Computers shouldn't feel complicated for my family or anyone else.** I built **Skyfall** by taking the voice-first desktop agent idea behind **OpenAI Skydive** and merging it with the open-source foundation of [**OpenSky**](https://github.com/saadkamal/opensky) — then extending it for everyday real-world use:
+**Computers shouldn't feel complicated for my family or anyone else.** I built **Sky4All** by taking the voice-first desktop agent idea behind **OpenAI Skydive** and merging it with the open-source foundation of [**OpenSky**](https://github.com/saadkamal/opensky) — then extending it for everyday real-world use:
 
 - **Cross-Platform + Android APK**: Runs on macOS, Windows, Linux, and Android phones.
 - **Turbo Mode (`Never asks`)**: Lets you grant full control without constant confirmation popups on every click.
@@ -35,23 +35,23 @@
 - **Cloud or 100% Offline**: Works with Gemini Live, ChatGPT (Codex), or completely private on-device Ollama + Whisper.
 
 <p align="center">
-  <a href="docs/demo/skyfall-story.mp4"><img src="docs/demo/skyfall-story.gif" width="640" alt="Skyfall Story — How I built Skyfall from OpenAI Skydive and OpenSky"></a>
+  <a href="docs/demo/sky4all-story.mp4"><img src="docs/demo/sky4all-story.gif" width="640" alt="Sky4All Story — How I built Sky4All from OpenAI Skydive and OpenSky"></a>
 </p>
 
 <p align="center">
-  <a href="docs/demo/skyfall-story.mp4"><strong>Watch / Download the Full 720p Explainer Video (MP4 with audio &amp; subtitles)</strong></a> · <a href="scripts/render-explainer.py">Video Generator Script</a>
+  <a href="docs/demo/sky4all-story.mp4"><strong>Watch / Download the Full 720p Explainer Video (MP4 with audio &amp; subtitles)</strong></a> · <a href="scripts/render-explainer.py">Video Generator Script</a>
 </p>
 
 ## Download
 
-[Skyfall 0.8.0](https://github.com/virahitvin8/skyfall/releases/tag/v0.8.0) · [SHA-256 checksums](https://github.com/virahitvin8/skyfall/releases/download/v0.8.0/SHA256SUMS) · [Build from source](#build-from-source)
+[Sky4All 0.8.0](https://github.com/virahitvin8/sky4all/releases/tag/v0.8.0) · [SHA-256 checksums](https://github.com/virahitvin8/sky4all/releases/download/v0.8.0/SHA256SUMS) · [Build from source](#build-from-source)
 
 | Desktop | Download | First launch |
 | --- | --- | --- |
-| macOS · Apple Silicon | [**Mac installer (.dmg)**](https://github.com/virahitvin8/skyfall/releases/download/v0.8.0/Skyfall-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/virahitvin8/skyfall/releases/download/v0.8.0/Skyfall-0.8.0-mac-arm64.zip) | Open the DMG and drag Skyfall to Applications. |
-| Windows · x64 | [**Windows installer (.exe)**](https://github.com/virahitvin8/skyfall/releases/download/v0.8.0/Skyfall-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/virahitvin8/skyfall/releases/download/v0.8.0/Skyfall-0.8.0-win-x64.zip) | Run Setup. For the ZIP, extract the whole folder and open `Skyfall.exe`. |
-| Linux · x64 | [**AppImage**](https://github.com/virahitvin8/skyfall/releases/download/v0.8.0/Skyfall-0.8.0-linux-x64.AppImage) · [tar.gz](https://github.com/virahitvin8/skyfall/releases/download/v0.8.0/Skyfall-0.8.0-linux-x64.tar.gz) | Install the [desktop tools](docs/linux.md) and make the AppImage executable. For tar.gz, extract it and run `./skyfall`. |
-| Android · APK | [**Android APK**](https://github.com/virahitvin8/skyfall/releases/download/v0.8.0/Skyfall-android.apk) | Install the APK, enable Accessibility Control & Microphone, enter your Gemini key, and pick a voice. |
+| macOS · Apple Silicon | [**Mac installer (.dmg)**](https://github.com/virahitvin8/sky4all/releases/download/v0.8.0/Sky4All-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/virahitvin8/sky4all/releases/download/v0.8.0/Sky4All-0.8.0-mac-arm64.zip) | Open the DMG and drag Sky4All to Applications. |
+| Windows · x64 | [**Windows installer (.exe)**](https://github.com/virahitvin8/sky4all/releases/download/v0.8.0/Sky4All-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/virahitvin8/sky4all/releases/download/v0.8.0/Sky4All-0.8.0-win-x64.zip) | Run Setup. For the ZIP, extract the whole folder and open `Sky4All.exe`. |
+| Linux · x64 | [**AppImage**](https://github.com/virahitvin8/sky4all/releases/download/v0.8.0/Sky4All-0.8.0-linux-x64.AppImage) · [tar.gz](https://github.com/virahitvin8/sky4all/releases/download/v0.8.0/Sky4All-0.8.0-linux-x64.tar.gz) | Install the [desktop tools](docs/linux.md) and make the AppImage executable. For tar.gz, extract it and run `./sky4all`. |
+| Android · APK | [**Android APK**](https://github.com/virahitvin8/sky4all/releases/download/v0.8.0/Sky4All-android.apk) | Install the APK, enable Accessibility Control & Microphone, enter your Gemini key, and pick a voice. |
 
 **The Mac and Windows downloads are signed.** Apple also notarized the Mac app and disk image.
 
@@ -59,7 +59,7 @@
 
 **Try it without an account or API key.** Choose **Skip for now**, type `label Hello` and press Enter. A label appears on your screen. Next, type `open downloads` to open your Downloads folder. Both commands run on your computer.
 
-**Using voice on Mac?** Use the current Mac download. Open **Settings → Permissions → Microphone** and click **Allow**. If the button says **Settings**, enable Skyfall in **Privacy & Security → Microphone**, then quit and reopen the app. Choose a model marked **Voice** or **Live audio + video** in **Connection**.
+**Using voice on Mac?** Use the current Mac download. Open **Settings → Permissions → Microphone** and click **Allow**. If the button says **Settings**, enable Sky4All in **Privacy & Security → Microphone**, then quit and reopen the app. Choose a model marked **Voice** or **Live audio + video** in **Connection**.
 
 **Using Omarchy?** Follow the [Hyprland guide](docs/linux.md) to float the bar and bind shortcuts to show and stop it. Use one active display on Hyprland. X11 uses `xdotool`.
 
@@ -69,7 +69,7 @@
 
 ### Updates
 
-If you’re on Windows 0.6.0, quit Skyfall from the tray and run the latest installer once. On Windows, Mac and Linux AppImage, choose **Check for Updates** from the tray or **Settings → Preferences**. Skyfall asks before downloading and again before restarting. To hear about new releases automatically, turn on **Check GitHub daily for updates**.
+If you’re on Windows 0.6.0, quit Sky4All from the tray and run the latest installer once. On Windows, Mac and Linux AppImage, choose **Check for Updates** from the tray or **Settings → Preferences**. Sky4All asks before downloading and again before restarting. To hear about new releases automatically, turn on **Check GitHub daily for updates**.
 
 Keep the AppImage in a folder you can write to. The Linux archive and source builds open the release page for manual updates.
 
@@ -86,26 +86,26 @@ For voice control or questions about your screen, open **Settings → Connection
 
 [All connections](#choose-a-connection) · [Costs](#what-does-it-cost) · [Screenshots](#inside-opensky) · [What each provider receives](SECURITY.md#what-leaves-your-computer)
 
-1. **Pick a model.** Skyfall can detect an existing ChatGPT sign-in or provider key. For speech, look for **Voice** or **Live audio + video** next to the model, or set up local Whisper on a supported connection.
-2. Select **Continue → Check all permissions**. On Mac, allow Accessibility and Screen Recording, then reopen Skyfall if prompted. On Windows, Skyfall can’t control elevated windows. On Linux, it checks for the required desktop tools. Allow microphone access for voice.
+1. **Pick a model.** Sky4All can detect an existing ChatGPT sign-in or provider key. For speech, look for **Voice** or **Live audio + video** next to the model, or set up local Whisper on a supported connection.
+2. Select **Continue → Check all permissions**. On Mac, allow Accessibility and Screen Recording, then reopen Sky4All if prompted. On Windows, Sky4All can’t control elevated windows. On Linux, it checks for the required desktop tools. Allow microphone access for voice.
 3. Choose **Start listening** or **Use text only**. For a text model, choose **Save changes**. The bar shows your provider and model below the input. Change either in **Settings → Connection**.
 
-Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> or choose **Show Skyfall** from the tray. The compact bar keeps the model under your command. Drag the logo to move it. Settings opens at full width, then the bar returns to the spot you chose. Check **Preferences** for your shortcut if another app already uses it.
+Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> or choose **Show Sky4All** from the tray. The compact bar keeps the model under your command. Drag the logo to move it. Settings opens at full width, then the bar returns to the spot you chose. Check **Preferences** for your shortcut if another app already uses it.
 
-To skip launching Skyfall by hand after signing in, turn on **Settings → Preferences → Start Skyfall at login**. Skyfall starts quietly in the tray, and <kbd>Ctrl</kbd> + <kbd>Space</kbd> works straight away. Starting at login doesn’t turn on the microphone or screen sharing, even if **Listen automatically on launch** is on; voice starts when you open the bar and ask. Use **×** to close settings and keep Skyfall running. To exit, choose **Quit Skyfall** at the bottom of **Settings → Preferences** or in the tray. It won’t come back until the next login or until you launch it yourself.
+To skip launching Sky4All by hand after signing in, turn on **Settings → Preferences → Start Sky4All at login**. Sky4All starts quietly in the tray, and <kbd>Ctrl</kbd> + <kbd>Space</kbd> works straight away. Starting at login doesn’t turn on the microphone or screen sharing, even if **Listen automatically on launch** is on; voice starts when you open the bar and ask. Use **×** to close settings and keep Sky4All running. To exit, choose **Quit Sky4All** at the bottom of **Settings → Preferences** or in the tray. It won’t come back until the next login or until you launch it yourself.
 
-To open Skyfall from a fully closed state, use an OS launcher shortcut. On Windows and Mac, the Start menu or Applications folder already has Skyfall; pin it or make a desktop shortcut if you want one. On Linux, see [launcher shortcuts](docs/linux.md#4-open-opensky-from-a-launcher). The Omarchy binding below runs `skyfall` too.
+To open Sky4All from a fully closed state, use an OS launcher shortcut. On Windows and Mac, the Start menu or Applications folder already has Sky4All; pin it or make a desktop shortcut if you want one. On Linux, see [launcher shortcuts](docs/linux.md#4-open-opensky-from-a-launcher). The Omarchy binding below runs `sky4all` too.
 
 > [!IMPORTANT]
-> Use **Stop** in the bar or tray to end the session. **Gemini Live and MiniCPM Live share your mic and primary screen even when you’re silent.** MiniCPM processes them locally. If you enable **Listen automatically on launch**, sharing starts as soon as you open Skyfall. Close private windows and watch each action. [What leaves your computer?](SECURITY.md)
+> Use **Stop** in the bar or tray to end the session. **Gemini Live and MiniCPM Live share your mic and primary screen even when you’re silent.** MiniCPM processes them locally. If you enable **Listen automatically on launch**, sharing starts as soon as you open Sky4All. Close private windows and watch each action. [What leaves your computer?](SECURITY.md)
 
 Where global shortcuts work, press <kbd>Esc</kbd> during a task to stop. Press it again within a second to hide the bar. On Hyprland, use the [stop shortcut](packaging/omarchy/opensky.lua) or run `opensky --stop`.
 
-**Try “point to the Search button.”** Skyfall checks the active window locally first. When it finds a matching control, it can point without sending a new screenshot to the model. For supported buttons, it can perform a requested click without moving your mouse. Review prompts let you inspect the proposed action and choose **Allow once** or **Cancel**. [How targeting and review work](docs/commands.md#how-opensky-checks-a-target)
+**Try “point to the Search button.”** Sky4All checks the active window locally first. When it finds a matching control, it can point without sending a new screenshot to the model. For supported buttons, it can perform a requested click without moving your mouse. Review prompts let you inspect the proposed action and choose **Allow once** or **Cancel**. [How targeting and review work](docs/commands.md#how-opensky-checks-a-target)
 
 **Prefer to choose by number?** On Mac, Windows or X11, type `show numbers` to label the controls in the active window. If the one you want has a 2 beside it, type `click 2` and check the preview before approving. [Choose a control by number](docs/commands.md#choose-a-control-by-number)
 
-**Doing the same thing every day?** [Save a workflow](docs/commands.md#save-and-replay-a-workflow) to repeat a short sequence of local commands. For example, save the steps for searching a page, then tell Skyfall what to find each time.
+**Doing the same thing every day?** [Save a workflow](docs/commands.md#save-and-replay-a-workflow) to repeat a short sequence of local commands. For example, save the steps for searching a page, then tell Sky4All what to find each time.
 
 **Using a gamepad to move the mouse?** Choose **Settings → Preferences → Pointer tolerance → Controller** if stick drift keeps pausing commands. It works without an account or API key. [How to test it](docs/commands.md#gamepads-and-pointer-drift)
 
@@ -132,19 +132,19 @@ For Chinese, an explicit script (`zh-Hans` or `zh-Hant`) takes priority. Otherwi
 
 The **Language** menu controls commands and replies independently. Changing the interface language does not change built-in command syntax or which languages a model understands.
 
-[Read Skyfall’s README in 74 languages](docs/languages/README.md). Each guide covers installation, permissions, choosing a model, local voice control, latency, costs and troubleshooting. I kept the setting names in English so you can find them in the app.
+[Read Sky4All’s README in 74 languages](docs/languages/README.md). Each guide covers installation, permissions, choosing a model, local voice control, latency, costs and troubleshooting. I kept the setting names in English so you can find them in the app.
 
-Does a sentence sound awkward in your language? [Suggest a correction in a comment](https://github.com/virahitvin8/skyfall/discussions/176). You can reply in your own language.
+Does a sentence sound awkward in your language? [Suggest a correction in a comment](https://github.com/virahitvin8/sky4all/discussions/176). You can reply in your own language.
 
 Open **Settings → Connection → Language**. Leave it on **Automatic** to switch languages, or pick one for short voice commands and replies. [See the picker](docs/screenshots/languages.png).
 
 Try typing `Desplázate hacia abajo`, `مرر للأسفل`, `Sogeza chini` or `向下滚动` in Automatic mode. All four scroll down locally. More complex requests depend on your model. For offline speech, use [multilingual Whisper](docs/local.md#add-voice-with-whisper). [See which commands it recognized and how long they took](docs/benchmarks/whisper.md).
 
-## Skyfall vs. OpenAI Skydive
+## Sky4All vs. OpenAI Skydive
 
-Both apps let you control your desktop by voice or text. With Skyfall, you choose the model and whether it processes your screen and audio locally or in the cloud.
+Both apps let you control your desktop by voice or text. With Sky4All, you choose the model and whether it processes your screen and audio locally or in the cloud.
 
-| | Skyfall | OpenAI Skydive |
+| | Sky4All | OpenAI Skydive |
 | --- | --- | --- |
 | Desktop | [macOS, Windows and Linux downloads](#download) | ChatGPT desktop app for macOS 26 or later |
 | Access | Free under the [MIT license](LICENSE). Built-in commands need no account. Hosted models can cost extra. | Eligible ChatGPT Pro plans and Business Premium seats |
@@ -153,13 +153,13 @@ Both apps let you control your desktop by voice or text. With Skyfall, you choos
 
 Skydive availability varies by region. See [OpenAI’s access guide](https://learn.chatgpt.com/docs/features/skydive) and [launch announcement](https://openai.com/index/meet-skydive/) for the December 2026 details.
 
-[Tokenstrom’s comparison of open-source Skydive alternatives](https://tokenstrom.com/posts/skydive-for-free-the-open-source-clones-compared-and-where-local-hits/) recommends Skyfall for Windows and Linux. You can [check the latency measurements](#how-fast-is-it) and [inspect the test setup](https://saadkamal.github.io/opensky/inside-opensky/).
+[Tokenstrom’s comparison of open-source Skydive alternatives](https://tokenstrom.com/posts/skydive-for-free-the-open-source-clones-compared-and-where-local-hits/) recommends Sky4All for Windows and Linux. You can [check the latency measurements](#how-fast-is-it) and [inspect the test setup](https://saadkamal.github.io/opensky/inside-opensky/).
 
 ## Shopping by voice
 
-I asked Skyfall to open Chrome, find a pink Instax Mini 13 at JB Hi-Fi and check the review. Then I asked it to add the camera to my cart and show me the result. I stopped before checkout.
+I asked Sky4All to open Chrome, find a pink Instax Mini 13 at JB Hi-Fi and check the review. Then I asked it to add the camera to my cart and show me the result. I stopped before checkout.
 
-[![Watch the 33-second Skyfall demo of shopping by voice on Linux](docs/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Watch the 33-second Sky4All demo of shopping by voice on Linux](docs/demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 [**Watch with captions · 33 seconds**](https://saadkamal.github.io/opensky/#demo) · [Download the MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4) · [Latency tests](#how-fast-is-it)
 
@@ -167,15 +167,15 @@ I recorded this on Linux with ChatGPT and GPT-6.3 Astra in Fast mode. The run to
 
 ## From 2048 to a new wallpaper
 
-**“Hey Skyfall, can you open Chrome?”** I play a few moves, hand over the game, then ask Skyfall to put a screenshot of the board beside a poem in LibreOffice. We plan a night of stargazing in Excalidraw and pick a new desktop background from the Webb gallery.
+**“Hey Sky4All, can you open Chrome?”** I play a few moves, hand over the game, then ask Sky4All to put a screenshot of the board beside a poem in LibreOffice. We plan a night of stargazing in Excalidraw and pick a new desktop background from the Webb gallery.
 
-[![Play the 3 minute 40 second Skyfall desktop demo on Linux](docs/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Play the 3 minute 40 second Sky4All desktop demo on Linux](docs/demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
 [**Watch with captions · 3 min 40 s**](https://saadkamal.github.io/opensky/#stargazing) · [MP4](https://saadkamal.github.io/opensky/demo/stargazing.mp4) · [How I recorded it and image credits](https://saadkamal.github.io/opensky/#recording)
 
 I edited together several real Linux runs, shortened the waits and added a voiceover. For unedited timings, see [the latency tests](#how-fast-is-it).
 
-## Inside Skyfall
+## Inside Sky4All
 
 <table>
 <tr><td width="50%"><img src="docs/screenshots/command.png" alt="Light command bar with a typed calendar request and active ChatGPT model"></td><td width="50%"><img src="docs/screenshots/listening.png" alt="Dark listening bar with a calendar answer, waveform and stop control"></td></tr>
@@ -196,7 +196,7 @@ I edited together several real Linux runs, shortened the waits and added a voice
 </p>
 </details>
 
-These screenshots show Skyfall on macOS with sample data. Permission checks vary by desktop.
+These screenshots show Sky4All on macOS with sample data. Permission checks vary by desktop.
 
 ## How fast is it?
 
@@ -229,7 +229,7 @@ These are medians from real API calls with generated speech. Setup happens once 
 
 ### How fast are local models?
 
-I asked each model to point at seven controls in the [original screenshots](docs/benchmarks/screenshots/). The clock starts with an image in memory and stops when Skyfall has checked the proposed mark. Every attempt counts, including misses.
+I asked each model to point at seven controls in the [original screenshots](docs/benchmarks/screenshots/). The clock starts with an image in memory and stops when Sky4All has checked the proposed mark. Every attempt counts, including misses.
 
 | Vision model | Median wait | Points inside the control |
 | --- | ---: | ---: |
@@ -245,11 +245,11 @@ I asked each model to point at seven controls in the [original screenshots](docs
 
 ### Does it work like [Skydive](https://learn.chatgpt.com/docs/features/skydive)?
 
-[OpenAI’s Skydive](https://openai.com/index/meet-skydive/) streams screen video and voice to the model while it works. Skyfall’s closest option is **Gemini Live**. It streams speech and checks for screen changes about once a second. A change immediately after a frame can take nearly a second to show up.
+[OpenAI’s Skydive](https://openai.com/index/meet-skydive/) streams screen video and voice to the model while it works. Sky4All’s closest option is **Gemini Live**. It streams speech and checks for screen changes about once a second. A change immediately after a frame can take nearly a second to show up.
 
-For “scroll down” I took a shortcut. Whisper starts transcribing while Skyfall waits for the pause at the end of the command. If you keep talking, Skyfall throws away that early transcript. If you stop and the command matches, it can scroll immediately.
+For “scroll down” I took a shortcut. Whisper starts transcribing while Sky4All waits for the pause at the end of the command. If you keep talking, Sky4All throws away that early transcript. If you stop and the command matches, it can scroll immediately.
 
-![Skyfall starts local transcription during the pause. An exact command scrolls locally. Requests that need vision take a separate route.](docs/voice-paths.svg)
+![Sky4All starts local transcription during the pause. An exact command scrolls locally. Requests that need vision take a separate route.](docs/voice-paths.svg)
 
 [OpenAI’s speed test](https://openai.com/index/meet-skydive/) starts with new information on screen and ends with a click. My scroll test starts with the end of speech and measures a page moving. The results can’t establish which app is faster.
 
@@ -275,22 +275,22 @@ Open **Settings → Connection → Help me choose** for a recommendation. [Compa
 <details>
 <summary>Signing in, changing models and tuning voice speed</summary>
 
-- **ChatGPT.** Select **Sign in** or run `codex login`. Skyfall keeps Codex ready between requests. On supported models such as [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), choosing **Fast** or **Ultrafast** also shortens the pause that ends a command from 360 to 260 ms. Both can use more of your allowance. If you pause mid-sentence, stick with **Use Codex settings**. A failed request never switches you to API billing.
-- **Gemini Live.** Use the mic to start sharing. **Stop** ends both streams. In text-only mode, Skyfall sends images on demand. Replies appear as text in the bar.
-- **OpenAI Realtime.** Try [GPT-Realtime-2.1 mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) for short commands. Skyfall uploads a screenshot when you start speaking and sends a fresh one if the screen has changed by the time you pause. Select a model or enter its ID. A saved choice overrides `OPENSKY_MODEL`.
-- **OpenAI-compatible API.** Open [Settings → Connection](docs/screenshots/custom.png) and enter the model ID your gateway uses. With `https://gateway.example.com/v1` as the base URL, Skyfall sends requests to `/v1/chat/completions`. For a server on this computer, you can use an address like `http://127.0.0.1:8080/v1`. Leave the key blank for a server that accepts anonymous requests. For voice, start [local Whisper](docs/local.md#add-voice-with-whisper) and click **Refresh**. [What the server receives and how to set an environment key](SECURITY.md#custom-gateways).
-  For Azure OpenAI, set **Base URL** to `https://<resource>.openai.azure.com/openai/v1` and **Model** to your deployment name. Skyfall 0.8.0 needs the `/openai/v1` suffix. Builds from `main` also accept the bare resource URL.
+- **ChatGPT.** Select **Sign in** or run `codex login`. Sky4All keeps Codex ready between requests. On supported models such as [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), choosing **Fast** or **Ultrafast** also shortens the pause that ends a command from 360 to 260 ms. Both can use more of your allowance. If you pause mid-sentence, stick with **Use Codex settings**. A failed request never switches you to API billing.
+- **Gemini Live.** Use the mic to start sharing. **Stop** ends both streams. In text-only mode, Sky4All sends images on demand. Replies appear as text in the bar.
+- **OpenAI Realtime.** Try [GPT-Realtime-2.1 mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) for short commands. Sky4All uploads a screenshot when you start speaking and sends a fresh one if the screen has changed by the time you pause. Select a model or enter its ID. A saved choice overrides `OPENSKY_MODEL`.
+- **OpenAI-compatible API.** Open [Settings → Connection](docs/screenshots/custom.png) and enter the model ID your gateway uses. With `https://gateway.example.com/v1` as the base URL, Sky4All sends requests to `/v1/chat/completions`. For a server on this computer, you can use an address like `http://127.0.0.1:8080/v1`. Leave the key blank for a server that accepts anonymous requests. For voice, start [local Whisper](docs/local.md#add-voice-with-whisper) and click **Refresh**. [What the server receives and how to set an environment key](SECURITY.md#custom-gateways).
+  For Azure OpenAI, set **Base URL** to `https://<resource>.openai.azure.com/openai/v1` and **Model** to your deployment name. Sky4All 0.8.0 needs the `/openai/v1` suffix. Builds from `main` also accept the bare resource URL.
 - **Vercel AI Gateway.** In **Settings → Connection**, choose **Vercel AI Gateway**, paste your gateway key and [pick a model](docs/screenshots/vercel.png). The default is [Gemini 4 Neon Fast](https://vercel.com/ai-gateway/models/google/gemini-4-neon-fast). It uses a higher-priced tier. For continuous voice and video, use **Gemini Live · Google AI Studio** with a Google key. The list shows models that advertise image input and tool calls. You can also enter a custom `provider/model` ID. For voice, start [Whisper](docs/local.md#add-voice-with-whisper) and click **Refresh**. Audio stays on your computer. Vercel and the model provider receive the transcript and screen images when you need the model.
-- **DeepSeek.** Choose **DeepSeek API** and paste your key. The list shows DeepSeek models that accept images. The default is `deepseek-flash`. Skyfall turns thinking off so actions start sooner. For voice, start [Whisper](docs/local.md#add-voice-with-whisper) and click **Refresh**. Audio stays on your computer. DeepSeek receives the transcript and screen images when you need the model.
+- **DeepSeek.** Choose **DeepSeek API** and paste your key. The list shows DeepSeek models that accept images. The default is `deepseek-flash`. Sky4All turns thinking off so actions start sooner. For voice, start [Whisper](docs/local.md#add-voice-with-whisper) and click **Refresh**. Audio stays on your computer. DeepSeek receives the transcript and screen images when you need the model.
 - **TrustedRouter.** Choose **TrustedRouter API** and paste your key. The catalog shows models that advertise image input and tool calls. You can also enter a custom model ID. For voice, start local Whisper and click **Refresh**. [What the provider receives](SECURITY.md#what-leaves-your-computer).
 - **API keys.** Paste your key in Settings or set `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `TRUSTEDROUTER_API_KEY`, `AI_GATEWAY_API_KEY`, `DEEPSEEK_API_KEY` or `OPENAI_API_KEY` before launch. Both OpenRouter options share one key. Switching providers turns off automatic listening until you enable it again.
-- **Ollama.** Start Ollama, run `ollama pull qwen3-vl:2b-instruct` and select the model in Settings. Skyfall connects to `127.0.0.1:11434`. Disable Ollama’s cloud features for offline use.
+- **Ollama.** Start Ollama, run `ollama pull qwen3-vl:2b-instruct` and select the model in Settings. Sky4All connects to `127.0.0.1:11434`. Disable Ollama’s cloud features for offline use.
 
 </details>
 
 ## What does it cost?
 
-Skyfall is free. Built-in commands and [local models](docs/local.md) have no API fees. ChatGPT uses your Codex allowance.
+Sky4All is free. Built-in commands and [local models](docs/local.md) have no API fees. ChatGPT uses your Codex allowance.
 
 For paid APIs, I assumed 30 six-second voice commands per hour, one action and a follow-up per command, and a new session every three commands.
 
@@ -329,35 +329,35 @@ I ran `label` 20 times on an Apple Silicon Mac with the bar already open. The me
 
 ## Frequently asked questions
 
-### Can I use Skyfall without ChatGPT?
+### Can I use Sky4All without ChatGPT?
 
 Yes. Type [built-in commands](docs/commands.md) with no account, [run a model locally](docs/local.md) or connect another [provider](#choose-a-connection). A ChatGPT subscription is optional.
 
 ### Can voice control work offline?
 
-Yes. Download a local vision model and Whisper first. Keep the servers on your computer and disable cloud features in Ollama. With that setup, you can disconnect from the internet and ask Skyfall to scroll, find a button or explain a screenshot. [Set up offline voice control](docs/local.md).
+Yes. Download a local vision model and Whisper first. Keep the servers on your computer and disable cloud features in Ollama. With that setup, you can disconnect from the internet and ask Sky4All to scroll, find a button or explain a screenshot. [Set up offline voice control](docs/local.md).
 
 ### Why do I need Whisper if my custom model accepts audio?
 
-With **OpenAI-compatible API**, you can type without Whisper. For voice, Skyfall uses [local Whisper](docs/local.md#add-voice-with-whisper) to transcribe speech even when your model accepts audio. The recording stays on your computer.
+With **OpenAI-compatible API**, you can type without Whisper. For voice, Sky4All uses [local Whisper](docs/local.md#add-voice-with-whisper) to transcribe speech even when your model accepts audio. The recording stays on your computer.
 
-If the transcript matches a built-in command like `scroll down`, Skyfall runs it locally. For requests that need the model, Skyfall sends the transcript and any required screenshots to your gateway. [What leaves your computer?](SECURITY.md#what-leaves-your-computer)
+If the transcript matches a built-in command like `scroll down`, Sky4All runs it locally. For requests that need the model, Sky4All sends the transcript and any required screenshots to your gateway. [What leaves your computer?](SECURITY.md#what-leaves-your-computer)
 
 ### Why does my custom gateway show JSON instead of taking an action?
 
-If the bar shows `{"steps": ...}` or `</tool_call>`, the model may have written an action as plain text. Skyfall displays text in `message.content` and only considers actions sent through `message.tool_calls`. In **Settings → Connection**, choose a model that supports both images and native tool calls. If you run the gateway, check that it forwards tool calls in the Chat Completions response.
+If the bar shows `{"steps": ...}` or `</tool_call>`, the model may have written an action as plain text. Sky4All displays text in `message.content` and only considers actions sent through `message.tool_calls`. In **Settings → Connection**, choose a model that supports both images and native tool calls. If you run the gateway, check that it forwards tool calls in the Chat Completions response.
 
-### Can I ask Skyfall to show me where to click?
+### Can I ask Sky4All to show me where to click?
 
-Try **“Point to the mute button.”** Skyfall can mark the control on screen. For an action that brings up a review, check the target and choose **Allow once** or **Cancel**. Built-in commands can act immediately. Use **Stop** in the bar or tray to end the session. [How action review works](docs/commands.md#reviewing-an-action).
+Try **“Point to the mute button.”** Sky4All can mark the control on screen. For an action that brings up a review, check the target and choose **Allow once** or **Cancel**. Built-in commands can act immediately. Use **Stop** in the bar or tray to end the session. [How action review works](docs/commands.md#reviewing-an-action).
 
 ## Build from source
 
 Use Node.js 24 and npm. On Linux, install the [desktop tools](docs/linux.md) first.
 
 ```sh
-git clone https://github.com/virahitvin8/skyfall.git
-cd skyfall
+git clone https://github.com/virahitvin8/sky4all.git
+cd sky4all
 node scripts/check-lockfile.js
 npm ci --ignore-scripts
 npm start
@@ -375,16 +375,16 @@ npm start
 | `npm run dist` | Build installers and archives for your platform. |
 | `npm run test:local -- ollama` | [Test a local model](docs/latency.md#local-models) on the sample screenshots. |
 
-If you try Skyfall on a new desktop, I’d love to hear which shortcuts worked and whether the clicks landed where you expected. [Report a bug](https://github.com/virahitvin8/skyfall/issues/new?template=bug.yml) or [find your way around the code](CONTRIBUTING.md).
+If you try Sky4All on a new desktop, I’d love to hear which shortcuts worked and whether the clicks landed where you expected. [Report a bug](https://github.com/virahitvin8/sky4all/issues/new?template=bug.yml) or [find your way around the code](CONTRIBUTING.md).
 
-I built Skyfall with **[GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) in Codex**. Astra wrote the app and tests, helped me cut latency and packaged the builds for all three platforms. [You choose the model](#choose-a-connection) when you run it.
+I built Sky4All with **[GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) in Codex**. Astra wrote the app and tests, helped me cut latency and packaged the builds for all three platforms. [You choose the model](#choose-a-connection) when you run it.
 
 ## Credits & License
 
-**Skyfall** is created by **N. Akshit Vinay** (`virahitvin8`) and contributors under the [MIT license](LICENSE).
+**Sky4All** is created by **N. Akshit Vinay** (`virahitvin8`) and contributors under the [MIT license](LICENSE).
 
 - **Inspired by OpenAI Skydive** (by **OpenAI**) for live voice-and-screen desktop interaction.
-- **Built on [Opensky](https://github.com/saadkamal/opensky)** (by **Saad Kamal** and contributors, MIT License) — thank you for creating the open-source foundation, demo clips, and benchmarks that helped make Skyfall possible.
+- **Built on [Opensky](https://github.com/saadkamal/opensky)** (by **Saad Kamal** and contributors, MIT License) — thank you for creating the open-source foundation, demo clips, and benchmarks that helped make Sky4All possible.
 - **Local AI Engines:** Powered by [Ollama](https://ollama.com/) and [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (MIT License).
 
-Copyright 2026 N. Akshit Vinay, Saad Kamal, and Skyfall contributors. Licensed under the **MIT License** — see [LICENSE](LICENSE).
+Copyright 2026 N. Akshit Vinay, Saad Kamal, and Sky4All contributors. Licensed under the **MIT License** — see [LICENSE](LICENSE).

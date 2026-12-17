@@ -1,4 +1,4 @@
-// Small builders shared by Skyfall's windows. Text always goes in as text, so
+// Small builders shared by Sky4All's windows. Text always goes in as text, so
 // a page, a file name or an AI reply can't add markup to these windows.
 const icon = (body) => {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -14,6 +14,10 @@ const icons = {
   back: '<path d="m14.5 6-6 6 6 6"/>',
   stop: '<rect x="7" y="7" width="10" height="10" rx="2.5" fill="currentColor" stroke="none"/>',
   gear: '<path d="M4 7h7m4 0h5M4 17h3m4 0h9"/><circle cx="13" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
+  speaker:
+    '<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>',
+  speakerOff:
+    '<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m21 9-6 6M15 9l6 6"/>',
   speaker:
     '<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>',
   speakerOff:

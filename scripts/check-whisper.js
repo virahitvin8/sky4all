@@ -71,11 +71,11 @@ async function main() {
   for (let wait = 0; alive(pid); wait++) {
     if (wait > 100) {
       process.kill(pid);
-      throw Error("The speech server outlived Skyfall.");
+      throw Error("The speech server outlived Sky4All.");
     }
     await delay(50);
   }
-  console.log("The server exits when Skyfall is force quit");
+  console.log("The server exits when Sky4All is force quit");
 }
 function alive(pid) {
   try {

@@ -1,4 +1,4 @@
-// Render only the isolated Skyfall windows. Never capture the user's desktop.
+// Render only the isolated Sky4All windows. Never capture the user's desktop.
 const { app, BrowserWindow, shell, systemPreferences } = require("electron");
 const fs = require("node:fs");
 const os = require("node:os");

@@ -49,7 +49,7 @@ function fixture(options = {}) {
   return { server, launched };
 }
 
-test("the packaged server is private to Skyfall and starts once", async () => {
+test("the packaged server is private to Sky4All and starts once", async () => {
   const { server, launched } = fixture();
   const [a, b] = await Promise.all([server.start(), server.start()]);
   assert.equal(a, b);
@@ -124,7 +124,7 @@ test("a damaged installation says so and asks no other speech server", async () 
   try {
     await assert.rejects(
       ready("whisper", async () => assert.fail("Contacted another server")),
-      /Install Skyfall again/,
+      /Install Sky4All again/,
     );
     assert.equal(launched.length, 0);
   } finally {
@@ -158,7 +158,7 @@ test("a stalled server is stopped instead of hanging voice", async () => {
   );
 });
 
-test("closing Skyfall stops the server, even while it starts", async () => {
+test("closing Sky4All stops the server, even while it starts", async () => {
   const running = fixture();
   await running.server.start();
   running.server.close();
@@ -228,7 +228,7 @@ test("an incomplete installation falls back to a separate server", () => {
 test("voice problems never ask people to start a server", () => {
   const { translate } = require("../app/i18n");
   for (const text of [
-    "Voice couldn’t start. Try again, or reopen Skyfall. You can still type.",
+    "Voice couldn’t start. Try again, or reopen Sky4All. You can still type.",
     "Voice couldn’t start. You can skip this and type, then try again later.",
     "Voice stopped unexpectedly. Try again.",
   ]) {

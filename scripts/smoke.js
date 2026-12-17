@@ -991,9 +991,9 @@ app
     }
     // The bar and its settings follow the language of the computer.
     for (const [locale, ask, language] of [
-      ["ko-KR", "Skyfall에 요청하세요…", "ko"],
-      ["zh-Hans", translate("zh-Hans", "Ask Skyfall…"), "zh-Hans"],
-      ["zh-Hant", translate("zh-Hant", "Ask Skyfall…"), "zh-Hant"],
+      ["ko-KR", "Sky4All에 요청하세요…", "ko"],
+      ["zh-Hans", translate("zh-Hans", "Ask Sky4All…"), "zh-Hans"],
+      ["zh-Hant", translate("zh-Hant", "Ask Sky4All…"), "zh-Hant"],
     ]) {
       await run(
         `setUiLanguage("${locale}"); prefs.locale = "${locale}"; applyPrefs(prefs)`,

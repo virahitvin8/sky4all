@@ -50,7 +50,7 @@ function findUpdate(releases, current, platform, arch) {
       ],
     }[platform];
     if (!target) continue;
-    const prefix = "Skyfall-" + version + "-";
+    const prefix = "Sky4All-" + version + "-";
     const file = prefix + target[0];
     const manual =
       platform === "linux"
@@ -129,7 +129,7 @@ class Updates {
     const response = await this.request(catalog, {
       headers: {
         Accept: "application/vnd.github+json",
-        "User-Agent": "Skyfall-update-check",
+        "User-Agent": "Sky4All-update-check",
       },
       redirect: "error",
       signal: AbortSignal.timeout(12000),
@@ -159,7 +159,7 @@ class Updates {
       if (!update) {
         if (manual)
           await this.confirm(
-            this.tr("Skyfall is up to date"),
+            this.tr("Sky4All is up to date"),
             this.tr(
               "You’re running {version}. No newer compatible download is available.",
               { version: this.current },
@@ -167,7 +167,7 @@ class Updates {
           );
         return;
       }
-      const available = this.tr("Skyfall {version} is available", {
+      const available = this.tr("Sky4All {version} is available", {
         version: update.version,
       });
       if (!manual) {
@@ -213,12 +213,12 @@ class Updates {
         return await this.confirm(
           this.tr("Update downloaded"),
           this.tr(
-            "Stop what Skyfall is doing, then check for updates again to restart.",
+            "Stop what Sky4All is doing, then check for updates again to restart.",
           ),
         );
       if (
         await this.confirm(
-          this.tr("Skyfall {version} is ready", { version: update.version }),
+          this.tr("Sky4All {version} is ready", { version: update.version }),
           this.tr("It restarts in a few seconds and keeps your settings."),
           "Restart",
         )
@@ -263,7 +263,7 @@ class Updates {
         if (typeof percent !== "number" || !Number.isFinite(percent)) return;
         const clamped = Math.max(0, Math.min(100, Math.round(percent)));
         this.progress(
-          this.tr("Getting Skyfall {version}", { version: this.getting }),
+          this.tr("Getting Sky4All {version}", { version: this.getting }),
           clamped,
         );
       });
@@ -286,7 +286,7 @@ class Updates {
     verifyManifest(check.updateInfo, update);
     this.getting = update.version;
     this.progress(
-      this.tr("Getting Skyfall {version}", { version: update.version }),
+      this.tr("Getting Sky4All {version}", { version: update.version }),
       0,
     );
     await engine.downloadUpdate();

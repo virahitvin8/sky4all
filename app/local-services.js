@@ -11,7 +11,7 @@ function endpoint(name, env = process.env) {
     throw Error("Invalid local port for " + name + ".");
   return "http://127.0.0.1:" + port;
 }
-// The speech server packaged with Skyfall. Without it, people run their own.
+// The speech server packaged with Sky4All. Without it, people run their own.
 let packaged = null;
 function usePackagedWhisper(server) {
   packaged = server;
@@ -100,11 +100,11 @@ async function ready(name, request = fetch, signal) {
     // Never look for another speech server when this installation is damaged.
     if (packaged.incomplete)
       throw new WhisperUnavailable(
-        "Part of Skyfall’s voice is missing. Install Skyfall again to use it. You can still type.",
+        "Part of Sky4All’s voice is missing. Install Sky4All again to use it. You can still type.",
       );
     const url = await packaged.start().catch(() => {
       throw new WhisperUnavailable(
-        "Voice couldn’t start. Try again, or reopen Skyfall. You can still type.",
+        "Voice couldn’t start. Try again, or reopen Sky4All. You can still type.",
       );
     });
     signal?.throwIfAborted();

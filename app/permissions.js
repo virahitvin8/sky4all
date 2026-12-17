@@ -85,7 +85,7 @@ async function requestMicrophone(system, openSettings) {
     return;
   if (status === "denied" && openSettings) await openSettings();
   throw Error(
-    "Turn on Skyfall in System Settings → Privacy & Security → Microphone. Then quit and reopen Skyfall.",
+    "Turn on Sky4All in System Settings → Privacy & Security → Microphone. Then quit and reopen Sky4All.",
   );
 }
 module.exports = { permissions, requestMicrophone };

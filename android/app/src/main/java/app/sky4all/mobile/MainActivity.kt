@@ -1,4 +1,4 @@
-package app.skyfall.mobile
+package app.sky4all.mobile
 
 import android.Manifest
 import android.content.Intent
@@ -24,7 +24,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val prefs = getSharedPreferences("skyfall", MODE_PRIVATE)
+        val prefs = getSharedPreferences("sky4all", MODE_PRIVATE)
         val voices = listOf("Puck", "Charon", "Kore", "Fenrir", "Aoede", "Zephyr", "Leda", "Orus")
 
         val root = LinearLayout(this).apply {
@@ -34,7 +34,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         val title = TextView(this).apply {
-            text = "Skyfall Mobile"
+            text = "Sky4All Mobile"
             textSize = 24f
         }
         val statusView = TextView(this).apply {

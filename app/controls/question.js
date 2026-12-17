@@ -59,8 +59,8 @@ function question(
   const pressing = () =>
     tr(
       where
-        ? "Skyfall will press {keys} in {app}."
-        : "Skyfall will press {keys}.",
+        ? "Sky4All will press {keys} in {app}."
+        : "Sky4All will press {keys}.",
       {
         keys: keyNames(step.text, platform),
         app: where,
@@ -69,8 +69,8 @@ function question(
   const clicking = () =>
     tr(
       where
-        ? "Skyfall will click “{name}” in {app}."
-        : "Skyfall will click “{name}”.",
+        ? "Sky4All will click “{name}” in {app}."
+        : "Sky4All will click “{name}”.",
       { name, app: where },
     );
   // What the click, key or text does, in the plainest terms we have.
@@ -79,7 +79,7 @@ function question(
     if (action === "press") return pressing();
     if (name) return clicking();
     return tr(
-      "Skyfall can’t read what this button does. Check the picture first.",
+      "Sky4All can’t read what this button does. Check the picture first.",
     );
   };
   if (kind === "pay") {

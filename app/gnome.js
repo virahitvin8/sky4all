@@ -67,7 +67,7 @@ class Portal {
     this.allowed = false;
     // Replaced by the app so a later launch can skip the GNOME dialog.
     this.token = { load: () => null, save: () => {} };
-    // Called if sharing ends without Skyfall asking for it.
+    // Called if sharing ends without Sky4All asking for it.
     this.ended = () => {};
   }
   open() {
@@ -207,7 +207,7 @@ class Portal {
     this.bounds = monitor;
     this.rest();
   }
-  // Stop sharing when Skyfall has nothing to do. A voice session that is still
+  // Stop sharing when Sky4All has nothing to do. A voice session that is still
   // listening can resume with its next request.
   rest() {
     clearTimeout(this.timer);
@@ -264,7 +264,7 @@ function gnome(options) {
   return {
     gnome: true,
     portal,
-    // Updated by cursor(), which Skyfall reads right before this.
+    // Updated by cursor(), which Sky4All reads right before this.
     typing: () => portal.touched,
     open: () => portal.open(),
     ready: () => Boolean(portal.bounds),

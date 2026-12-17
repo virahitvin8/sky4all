@@ -12,7 +12,7 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Skyfall
+      - name: Checkout Sky4All
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -60,7 +60,7 @@ jobs:
                           s = f.read()
                       if "Opensky" in s:
                           with open(p, "w", encoding="utf-8") as f:
-                              f.write(s.replace("Opensky", "Skyfall"))
+                              f.write(s.replace("Opensky", "Sky4All"))
           '
           npm ci --ignore-scripts
           npx prettier --write app scripts test package.json
@@ -68,7 +68,7 @@ jobs:
 
           if ! git diff --quiet; then
             git add -A
-            git commit -m "Apply Skyfall rebrand after upstream sync"
+            git commit -m "Apply Sky4All rebrand after upstream sync"
           fi
 
           git push origin main

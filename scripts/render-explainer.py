@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render Skyfall's family-friendly explainer film (MP4 + GIF).
+"""Render Sky4All's family-friendly explainer film (MP4 + GIF).
 
 Combines visual patterns from the starred explainer/motion repositories:
 - Dark canvas + chapter progress bar + clear subtitles (anything2explainer)
@@ -41,7 +41,7 @@ CHAPTERS = [
         0.0,
         5.0,
         "01 · THE CAUSE",
-        "Why I Built Skyfall",
+        "Why I Built Sky4All",
         "Computers shouldn't feel complicated for my family or anyone else.",
     ),
     (
@@ -76,7 +76,7 @@ CHAPTERS = [
         27.0,
         32.0,
         "06 · READY TO USE",
-        "Skyfall is Ready",
+        "Sky4All is Ready",
         "Made for my family, friends, and everyone. — N. Akshit Vinay",
     ),
 ]
@@ -149,7 +149,7 @@ def draw_chapter_visual(draw, idx, local_t, t):
             round_rect(draw, [bx, int(by - amp), bx + bw, int(by + amp)], 6, col)
 
     elif idx == 1:
-        # OpenAI Skydive + OpenSky -> Skyfall merge diagram
+        # OpenAI Skydive + OpenSky -> Sky4All merge diagram
         left = [130, 305 + y_off, 470, 485 + y_off]
         right = [810, 305 + y_off, 1150, 485 + y_off]
         mid = [500, 305 + y_off, 780, 485 + y_off]
@@ -168,7 +168,7 @@ def draw_chapter_visual(draw, idx, local_t, t):
         draw.line([(470, 395 + y_off), (500, 395 + y_off)], fill=PURPLE, width=4)
         draw.line([(780, 395 + y_off), (810, 395 + y_off)], fill=CYAN, width=4)
         round_rect(draw, mid, 24, SURFACE_HI, BLUE, 3)
-        center_text(draw, 355 + y_off, "SKYFALL", font(FONT_BOLD, 34), WHITE)
+        center_text(draw, 355 + y_off, "SKY4ALL", font(FONT_BOLD, 34), WHITE)
         center_text(draw, 410 + y_off, "v0.8.0 · Merged", F_PILL, GREEN if pulse > 0.5 else CYAN)
 
     elif idx == 2:
@@ -232,7 +232,7 @@ def draw_chapter_visual(draw, idx, local_t, t):
         # Finale card
         box = [220, 295 + y_off, 1060, 495 + y_off]
         round_rect(draw, box, 26, SURFACE_HI, BLUE, 3)
-        center_text(draw, 332 + y_off, "github.com/virahitvin8/skyfall", font(FONT_BOLD, 34), CYAN)
+        center_text(draw, 332 + y_off, "github.com/virahitvin8/sky4all", font(FONT_BOLD, 34), CYAN)
         center_text(draw, 392 + y_off, "Free · Open Source (MIT) · Desktop & Android", F_CARD_T, WHITE)
         center_text(draw, 438 + y_off, "Built with love for family & everyone", F_CARD_B, GREEN)
 
@@ -315,9 +315,9 @@ def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     out_dir = os.path.join(root, "docs", "demo")
     os.makedirs(out_dir, exist_ok=True)
-    mp4_path = os.path.join(out_dir, "skyfall-story.mp4")
-    gif_path = os.path.join(out_dir, "skyfall-story.gif")
-    wav_path = os.path.join(out_dir, "_skyfall_audio.wav")
+    mp4_path = os.path.join(out_dir, "sky4all-story.mp4")
+    gif_path = os.path.join(out_dir, "sky4all-story.gif")
+    wav_path = os.path.join(out_dir, "_sky4all_audio.wav")
 
     make_audio(wav_path)
 

@@ -73,7 +73,7 @@ test("a program launched after startup does not inherit API keys", () => {
   // environment inheritance, including Windows case-insensitive names.
   const env = {
     OPENAI_API_KEY: "sample",
-    Skyfall_Custom_Api_Key: "sample",
+    Sky4All_Custom_Api_Key: "sample",
     OTHER_API_KEY: "sample",
     OPENSKY_WHISPER_PORT: "9178",
   };

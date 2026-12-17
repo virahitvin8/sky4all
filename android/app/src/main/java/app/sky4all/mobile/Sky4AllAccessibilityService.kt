@@ -1,11 +1,11 @@
-package app.skyfall.mobile
+package app.sky4all.mobile
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
 import android.graphics.Path
 import android.view.accessibility.AccessibilityEvent
 
-class SkyfallAccessibilityService : AccessibilityService() {
+class Sky4AllAccessibilityService : AccessibilityService() {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
@@ -58,6 +58,6 @@ class SkyfallAccessibilityService : AccessibilityService() {
 
     companion object {
         @Volatile
-        var instance: SkyfallAccessibilityService? = null
+        var instance: Sky4AllAccessibilityService? = null
     }
 }

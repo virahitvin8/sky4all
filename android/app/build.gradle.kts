@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "app.skyfall.mobile"
+    namespace = "app.sky4all.mobile"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "app.skyfall.mobile"
+        applicationId = "app.sky4all.mobile"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

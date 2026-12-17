@@ -75,7 +75,7 @@ function terminalApprover({
     const lines = createInterface({ input: terminal.input, terminal: false });
     try {
       terminal.write(
-        "\nSkyfall wants to:\n" +
+        "\nSky4All wants to:\n" +
           steps.map((s) => "  " + describe(s) + "\n").join("") +
           `Type ${expected} and press Enter to allow, anything else to refuse: `,
       );

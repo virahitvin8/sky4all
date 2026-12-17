@@ -1,4 +1,4 @@
-// The services Skyfall works with, in the words people see. Shared by the main
+// The services Sky4All works with, in the words people see. Shared by the main
 // process and its windows, so a key is recognized before anything is sent.
 // “connection” is the id used in preferences. Live models hear you directly.
 const terra = "Sees your screen well, and answers quickly.";
