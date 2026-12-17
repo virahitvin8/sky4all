@@ -31,7 +31,7 @@ const askNames = {
   matters: "Moving, sending, buying, deleting",
   all: "Every click and keystroke",
   clicks: "Clicks and typing",
-  never: "Never asks",
+  never: "Never asks (Turbo)",
 };
 function accessRows() {
   const { input, screen, mic } = prefs.permissions;
@@ -405,7 +405,7 @@ const pages = {
           },
           {
             value: "never",
-            title: tr("Never"),
+            title: tr("Never (Turbo)"),
             detail: tr("Skyfall acts without checking with you."),
           },
         ],
