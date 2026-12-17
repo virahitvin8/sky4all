@@ -168,7 +168,7 @@ const shortcuts = new LocalCommands();
 const compositor = Boolean(driver.hypr || driver.gnome);
 if (compositor) app.commandLine.appendSwitch("ozone-platform", "x11");
 // Electron selects Wayland or X11 before running this file. Let the GNOME
-// relaunch pass the original environment to Opensky itself, once.
+// relaunch pass the original environment to Skyfall itself, once.
 const relaunch =
   driver.gnome &&
   !process.argv.includes("--stop") &&
@@ -547,7 +547,7 @@ function refreshSettings() {
   ui("prefs", data);
   setup?.send("prefs", data);
 }
-// Handlers answer only Opensky's own bar and setup window, never a frame
+// Handlers answer only Skyfall's own bar and setup window, never a frame
 // inside them.
 const ours = (event) =>
   setup?.owns(event) ||
@@ -573,11 +573,11 @@ handle("startAtLogin", (enabled) => {
 handle("openLink", (address) => {
   const url = URL.parse(address);
   if (url?.protocol !== "https:" || url.username || url.password)
-    throw Error("Opensky only opens secure web addresses.");
+    throw Error("Skyfall only opens secure web addresses.");
   return shell.openExternal(url.href);
 });
 handle("openSetup", (step) => setup.open(step));
-// Setup reports where it is. Once somebody reaches the practice, Opensky is
+// Setup reports where it is. Once somebody reaches the practice, Skyfall is
 // ready to use, so closing the window there doesn't start it over next time.
 const onboard = (next) => ({
   ...next,
@@ -632,7 +632,7 @@ handle("connector", async () => {
         {
           space: "There isn’t enough free space for the ChatGPT connector.",
           changed:
-            "The ChatGPT connector didn’t arrive intact, so Opensky threw it away. Try again.",
+            "The ChatGPT connector didn’t arrive intact, so Skyfall threw it away. Try again.",
         }[error.kind] ||
           "The ChatGPT connector couldn’t be downloaded. Check your internet connection.",
       );
@@ -683,7 +683,7 @@ handle("connect", async (choice) => {
     await checkKey(connection, model, secret).catch((error) => {
       throw error.text ? Error(tr(error.text, error.values)) : error;
     });
-  // Speech stays here whenever Opensky brings its own speech server.
+  // Speech stays here whenever Skyfall brings its own speech server.
   next.routerAudio =
     connection === "openrouter" &&
     !whisper &&
@@ -697,7 +697,7 @@ handle("connect", async (choice) => {
   // “Never ask” was a choice for the AI they had. Say that it ended.
   if (next.reviewMode !== before)
     end("notice", {
-      title: tr("Opensky asks again"),
+      title: tr("Skyfall asks again"),
       text: tr(
         "You switched AI, so it checks with you before anything that matters.",
       ),
@@ -787,7 +787,7 @@ handle("testAccess", async () => {
   if (driver.gnome) await testSharing();
   const frame = await media("frame");
   const image = nativeImage.createFromDataURL(frame);
-  if (image.isEmpty()) throw Error("Opensky couldn’t see the screen.");
+  if (image.isEmpty()) throw Error("Skyfall couldn’t see the screen.");
   if (!busy && !voice) ui("release");
   const state = permissionState();
   if (config.voice !== false && !hearsDirectly() && !linux)
@@ -968,15 +968,15 @@ function stop(message = "") {
   closeLabelWorker();
   voice = busy = false;
   visibility?.restore();
-  presence?.setToolTip("Opensky");
+  presence?.setToolTip("Skyfall");
   globalShortcut.unregister("Escape");
   ui("reset");
   if (message) problem(message);
 }
 function listeningTip() {
   return liveModels[provider()] || provider() === "minicpm"
-    ? tr("Opensky · Sharing screen and microphone")
-    : tr("Opensky · Listening");
+    ? tr("Skyfall · Sharing screen and microphone")
+    : tr("Skyfall · Listening");
 }
 function finish(message, kind = "done") {
   if (guard.unverified || guard.unverifiedClick) {
@@ -985,7 +985,7 @@ function finish(message, kind = "done") {
   }
   guard.reset(numbers.active);
   visibility?.restore();
-  presence?.setToolTip(voice ? listeningTip() : "Opensky");
+  presence?.setToolTip(voice ? listeningTip() : "Skyfall");
   disarm();
   busy = false;
   end(kind, message);
@@ -1288,7 +1288,7 @@ async function execute(steps, localOnly, resolveStep) {
       if (token !== epoch) return;
       const file = path.join(
         app.getPath("videos"),
-        "Opensky-" + Date.now() + ".webm",
+        "Skyfall-" + Date.now() + ".webm",
       );
       await fs.promises.writeFile(file, Buffer.from(data));
       result = localOnly
@@ -1458,7 +1458,7 @@ function connect() {
   let settled;
   function prepare() {
     if (!reviewing() && visibility.park()) {
-      presence?.setToolTip(voice ? listeningTip() : tr("Opensky · Working"));
+      presence?.setToolTip(voice ? listeningTip() : tr("Skyfall · Working"));
       settled = delay(55);
     }
   }
@@ -1609,7 +1609,7 @@ async function startListening(requested, automatic) {
   }
   if (!hearsDirectly() && !whisperLanguage(config.language))
     throw Error(
-      "Opensky can’t turn this language into text on this computer yet. Type instead, or choose another language.",
+      "Skyfall can’t turn this language into text on this computer yet. Type instead, or choose another language.",
     );
   if (mac)
     await requestMicrophone(systemPreferences, null).catch((error) => {
@@ -1746,7 +1746,7 @@ async function waylandCommand(event, input) {
       else mark(step);
     } else {
       if (previous?.error) throw previous.error;
-      if (!previous) throw Error("Focus a window before opening Opensky.");
+      if (!previous) throw Error("Focus a window before opening Skyfall.");
       await wayland.send(step, previous, guard.signal, () => {
         if (!bar.isFocused() || !previous)
           throw Error("Paused · The target changed. Ask again.");

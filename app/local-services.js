@@ -100,7 +100,7 @@ async function ready(name, request = fetch, signal) {
     // Never look for another speech server when this installation is damaged.
     if (packaged.incomplete)
       throw new WhisperUnavailable(
-        "Part of Opensky’s voice is missing. Install Opensky again to use it. You can still type.",
+        "Part of Skyfall’s voice is missing. Install Skyfall again to use it. You can still type.",
       );
     const url = await packaged.start().catch(() => {
       throw new WhisperUnavailable(

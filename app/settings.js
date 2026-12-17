@@ -145,10 +145,10 @@ const pages = {
       ),
       prefs.platform !== "linux" &&
         row(
-          tr("Show Opensky in"),
+          tr("Show Skyfall in"),
           "",
           segments(
-            tr("Show Opensky in"),
+            tr("Show Skyfall in"),
             [
               ["bar", tr(places[0])],
               ["dock", tr(places[1])],
@@ -315,7 +315,7 @@ const pages = {
       opens(tr("Language"), languageName(prefs.language), () => go("language")),
       prefs.voice &&
         toggles(
-          tr("Start listening when Opensky opens"),
+          tr("Start listening when Skyfall opens"),
           prefs.hears === "ai" &&
             tr(
               "Your voice and screen go to {service} until you stop. This can cost money.",
@@ -406,7 +406,7 @@ const pages = {
           {
             value: "never",
             title: tr("Never"),
-            detail: tr("Opensky acts without checking with you."),
+            detail: tr("Skyfall acts without checking with you."),
           },
         ],
         prefs.reviewMode,
@@ -446,13 +446,13 @@ const pages = {
       return [
         tip(
           tr(
-            "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens Opensky.",
+            "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens Skyfall.",
           ),
         ),
       ];
     return [
       caps(prefs.shortcutKeys),
-      tip(tr("Opens and hides Opensky from any app.")),
+      tip(tr("Opens and hides Skyfall from any app.")),
       two(btn("sec", tr("Change"), () => recordShortcut())),
     ];
   },
@@ -463,7 +463,7 @@ const pages = {
         tr("Quick commands that skip your AI"),
         () => go("commands"),
       ),
-      opens(tr("Instructions"), tr("How Opensky should work with you"), () =>
+      opens(tr("Instructions"), tr("How Skyfall should work with you"), () =>
         go("instructions"),
       ),
       row(
@@ -554,7 +554,7 @@ const pages = {
   },
   updates() {
     return [
-      row("Opensky " + prefs.version, prefs.updateProgress, ""),
+      row("Skyfall " + prefs.version, prefs.updateProgress, ""),
       prefs.packaged &&
         toggles(
           tr("Check every day"),
