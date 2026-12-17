@@ -18,9 +18,11 @@
 
 <p align="center">
   <a href="https://github.com/virahitvin8/skyfall/actions/workflows/ci.yml"><img alt="Build and test" src="https://github.com/virahitvin8/skyfall/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/virahitvin8/skyfall/actions/workflows/release.yml"><img alt="Release Skyfall" src="https://github.com/virahitvin8/skyfall/actions/workflows/release.yml/badge.svg"></a>
+  <a href="https://virahitvin8.github.io/skyfall/"><img alt="GitHub Pages" src="https://img.shields.io/badge/website-live-2768ed"></a>
   <a href="https://github.com/virahitvin8/skyfall/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/virahitvin8/skyfall?color=2768ed&amp;label=download"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1767d6"></a>
-  <a href="docs/linux.md"><img alt="Omarchy setup" src="https://img.shields.io/badge/Omarchy-Hyprland-165d74"></a>
+  <a href="#download"><img alt="Platforms" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Android-165d74"></a>
 </p>
 
 ## Download
